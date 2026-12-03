@@ -1,8 +1,23 @@
 /* ═══════════════════════════════════════════════════════════════
-   theme-noel.css — Giáng Sinh Lung Linh ✨
+   theme-noel.css — Giáng Sinh Lung Linh (Bản Final Fix)
    ═══════════════════════════════════════════════════════════════ */
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* 🛠️ FIX LỖI LỆCH TRANG & ĐÈ NỘI DUNG */
+html {
+  overflow-x: hidden !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+}
+
+body {
+  overflow-x: hidden !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  /* Thêm khoảng trống dưới đáy để thanh Bottom Nav không đè lên thẻ */
+  padding-bottom: 100px !important; 
+}
 
 /* ───────────── LIGHT MODE ───────────── */
 :root, [data-theme="light"] {
@@ -44,7 +59,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   🎄 HEADER — Rừng thông + tuyết + đèn LED chớp tắt
+   🎄 HEADER
    ═══════════════════════════════════════════════════════════════ */
 .hero-header,
 .page-header {
@@ -75,14 +90,13 @@
   text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 
-/* ── Dải đèn Giáng Sinh trên header (inject bằng JS) ── */
+/* ── Dải đèn Giáng Sinh ── */
 .noel-lights-strip {
   position: absolute;
   bottom: -10px; left: 0; right: 0;
   height: 16px;
   pointer-events: none;
   z-index: 2;
-  overflow: visible;
 }
 .noel-bulb {
   position: absolute;
@@ -106,38 +120,29 @@
   50% { opacity: 0.35; filter: brightness(0.8); }
 }
 
-/* ── Lời chào Giáng Sinh (inject class noel-greeting bằng JS) ── */
+/* ── Lời chào Giáng Sinh ── */
 .hero-header .greeting-label.noel-greeting {
   font-family: 'Dancing Script', cursive !important;
-  font-size: 20px !important;
+  font-size: clamp(15px, 4.5vw, 20px) !important;
+  white-space: nowrap !important; /* Chống rớt dòng */
   font-weight: 700 !important;
   color: #FFD700 !important;
   letter-spacing: 0.5px !important;
   animation: noel-greeting-pulse 2.5s ease-in-out infinite !important;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 @keyframes noel-greeting-pulse {
-  0%, 100% {
-    text-shadow:
-      0 1px 3px rgba(0,0,0,0.4),
-      0 0 8px rgba(255,215,0,0.65),
-      0 0 16px rgba(255,215,0,0.4);
-  }
-  50% {
-    text-shadow:
-      0 1px 3px rgba(0,0,0,0.4),
-      0 0 16px rgba(255,215,0,0.95),
-      0 0 30px rgba(255,215,0,0.6);
-  }
+  0%, 100% { text-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 0 8px rgba(255,215,0,0.65), 0 0 16px rgba(255,215,0,0.4); }
+  50% { text-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 0 16px rgba(255,215,0,0.95), 0 0 30px rgba(255,215,0,0.6); }
 }
 .noel-bell {
   display: inline-block;
   transform-origin: top center;
   animation: noel-bell-swing 1.4s ease-in-out infinite;
   filter: drop-shadow(0 0 5px rgba(255,215,0,0.7));
-  font-size: 18px;
+  font-size: 16px;
 }
 .noel-bell-2 { animation-delay: 0.7s; }
 @keyframes noel-bell-swing {
@@ -146,15 +151,19 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   🌨️ LỚP TUYẾT RƠI (inject bằng JS)
+   🌨️ TUYẾT RƠI & SAO
    ═══════════════════════════════════════════════════════════════ */
-.noel-snow-layer {
+.noel-snow-layer,
+.noel-star-layer {
   position: fixed;
-  inset: 0;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
   pointer-events: none;
-  z-index: 9990;
   overflow: hidden;
 }
+.noel-snow-layer { z-index: 9990; }
+.noel-star-layer { z-index: 9991; }
+
 .noel-snowflake {
   position: absolute;
   top: -10px;
@@ -171,15 +180,6 @@
   100% { transform: translate(60px, 105vh) rotate(360deg); opacity: 0; }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   ✨ LỚP SAO LẤP LÁNH (inject bằng JS)
-   ═══════════════════════════════════════════════════════════════ */
-.noel-star-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9991;
-}
 .noel-star {
   position: absolute;
   color: #FFD700;
@@ -192,9 +192,7 @@
   50%      { opacity: 1;   transform: scale(1.3) rotate(180deg); }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   🎊 CONFETTI (inject bằng JS khi vào Home)
-   ═══════════════════════════════════════════════════════════════ */
+/* Confetti */
 .noel-confetti {
   position: fixed;
   pointer-events: none;
@@ -209,14 +207,12 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   💰 BALANCE CARD — ánh kim chạy qua
+   💰 BALANCE CARD
    ═══════════════════════════════════════════════════════════════ */
 .balance-card {
   background: #FFFFFF !important;
   border: 2px solid #D4AF37 !important;
-  box-shadow:
-    0 4px 18px rgba(22, 91, 51, 0.12),
-    inset 0 0 0 4px rgba(255, 215, 0, 0.08) !important;
+  box-shadow: 0 4px 18px rgba(22, 91, 51, 0.12), inset 0 0 0 4px rgba(255, 215, 0, 0.08) !important;
   position: relative;
   overflow: hidden;
 }
@@ -237,10 +233,7 @@
 }
 .balance-card > * { position: relative; z-index: 1; }
 
-[data-theme="dark"] .balance-card {
-  background: #1A2028 !important;
-  border-color: #FFD700 !important;
-}
+[data-theme="dark"] .balance-card { background: #1A2028 !important; border-color: #FFD700 !important; }
 .balance-amount, #home-salary {
   font-family: 'Dancing Script', cursive !important;
   font-weight: 700 !important;
@@ -252,8 +245,7 @@
   0%, 100% { text-shadow: 0 1px 2px rgba(193,18,31,0.2); }
   50%      { text-shadow: 0 1px 2px rgba(193,18,31,0.3), 0 0 12px rgba(255,215,0,0.7); }
 }
-[data-theme="dark"] .balance-amount,
-[data-theme="dark"] #home-salary {
+[data-theme="dark"] .balance-amount, [data-theme="dark"] #home-salary {
   color: #FFD700 !important;
   animation: noel-money-glow-dark 3s ease-in-out infinite !important;
 }
@@ -263,44 +255,23 @@
 }
 .balance-label { font-family: 'Nunito', sans-serif !important; color: #4A5C50 !important; font-weight: 600; }
 [data-theme="dark"] .balance-label { color: #B0BEC5 !important; }
-.balance-sub { font-family: 'Nunito', sans-serif !important; }
 
 /* ═══════════════════════════════════════════════════════════════
-   🎁 CARDS
+   🎁 CARDS & STATS
    ═══════════════════════════════════════════════════════════════ */
-.card {
-  background: #FFFFFF !important;
-  background-image:
-    radial-gradient(circle at 20% 10%, rgba(22, 91, 51, 0.04) 0%, transparent 40%),
-    radial-gradient(circle at 80% 90%, rgba(193, 18, 31, 0.03) 0%, transparent 40%) !important;
-  border: 1px solid #D8E0DC !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.card:hover {
-  box-shadow: 0 6px 20px rgba(22, 91, 51, 0.12);
-}
-[data-theme="dark"] .card {
-  background: #1A2028 !important;
-  background-image:
-    radial-gradient(circle at 20% 10%, rgba(74, 222, 128, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 80% 90%, rgba(239, 68, 68, 0.04) 0%, transparent 40%) !important;
-  border-color: #2F3A45 !important;
-}
+.card { background: #FFFFFF !important; border: 1px solid #D8E0DC !important; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.card:hover { box-shadow: 0 6px 20px rgba(22, 91, 51, 0.12); }
+[data-theme="dark"] .card { background: #1A2028 !important; border-color: #2F3A45 !important; }
 .card-header { font-family: 'Playfair Display', serif !important; color: #165B33 !important; }
 [data-theme="dark"] .card-header { color: #4ADE80 !important; }
 .card-header .icon { background: #E8F5EC !important; color: #165B33 !important; }
 [data-theme="dark"] .card-header .icon { background: #0F2A1A !important; color: #4ADE80 !important; }
 
-/* ═══════════════════════════════════════════════════════════════
-   📊 STAT CARDS
-   ═══════════════════════════════════════════════════════════════ */
 .stat-card { background: #FFFFFF !important; border: 1px solid #D8E0DC !important; }
 [data-theme="dark"] .stat-card { background: #1A2028 !important; border-color: #2F3A45 !important; }
 .stat-card.highlight {
   background: linear-gradient(135deg, #C1121F, #8B0000) !important;
-  box-shadow:
-    0 6px 18px rgba(193, 18, 31, 0.35),
-    0 0 24px rgba(255, 215, 0, 0.15) !important;
+  box-shadow: 0 6px 18px rgba(193, 18, 31, 0.35), 0 0 24px rgba(255, 215, 0, 0.15) !important;
   animation: noel-highlight-pulse 3s ease-in-out infinite !important;
 }
 @keyframes noel-highlight-pulse {
@@ -310,21 +281,16 @@
 .stat-val { font-family: 'Dancing Script', cursive !important; }
 
 /* ═══════════════════════════════════════════════════════════════
-   🔘 BUTTONS — hiệu ứng shimmer chạy
+   🔘 BUTTONS
    ═══════════════════════════════════════════════════════════════ */
-.btn-primary,
-.balance-action-btn.primary,
-.cal-tab.active {
+.btn-primary, .balance-action-btn.primary, .cal-tab.active {
   background: linear-gradient(135deg, #C1121F, #8B0000) !important;
   box-shadow: 0 4px 12px rgba(193, 18, 31, 0.35) !important;
   color: #FFD700 !important;
   position: relative;
   overflow: hidden;
-  transition: transform 0.15s ease;
 }
-.btn-primary::after,
-.balance-action-btn.primary::after,
-.cal-tab.active::after {
+.btn-primary::after, .balance-action-btn.primary::after, .cal-tab.active::after {
   content: '';
   position: absolute;
   top: 0; left: -100%;
@@ -337,26 +303,13 @@
   0%   { left: -100%; }
   100% { left: 200%; }
 }
-.btn-primary:hover { transform: translateY(-1px); }
-
-.btn-secondary,
-.balance-action-btn.secondary {
-  background: #E8F5EC !important;
-  color: #165B33 !important;
-  border: 1px solid #B8D4C0 !important;
-}
-[data-theme="dark"] .btn-secondary,
-[data-theme="dark"] .balance-action-btn.secondary {
-  background: #0F2A1A !important;
-  color: #4ADE80 !important;
-  border-color: #22C55E !important;
-}
+.btn-secondary, .balance-action-btn.secondary { background: #E8F5EC !important; color: #165B33 !important; border: 1px solid #B8D4C0 !important; }
+[data-theme="dark"] .btn-secondary, [data-theme="dark"] .balance-action-btn.secondary { background: #0F2A1A !important; color: #4ADE80 !important; border-color: #22C55E !important; }
 
 /* ═══════════════════════════════════════════════════════════════
    ⚡ QUICK ACTIONS
    ═══════════════════════════════════════════════════════════════ */
 .quick-action { background: #FFFFFF !important; border: 1px solid #D8E0DC !important; transition: transform 0.2s ease; }
-.quick-action:hover { transform: translateY(-2px) scale(1.02); }
 .quick-action span { color: #4A5C50 !important; font-family: 'Nunito', sans-serif !important; font-weight: 600 !important; }
 [data-theme="dark"] .quick-action { background: #1A2028 !important; border-color: #2F3A45 !important; }
 [data-theme="dark"] .quick-action span { color: #B0BEC5 !important; }
@@ -371,78 +324,39 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   🧭 BOTTOM NAV
+   🧭 NAV, FORM, DRAWER, CALENDAR
    ═══════════════════════════════════════════════════════════════ */
-.bottom-nav {
-  background: #165B33 !important;
-  border: 2px solid #0E3D22 !important;
-  box-shadow:
-    0 8px 24px rgba(0,0,0,0.4),
-    inset 0 1px 0 rgba(255,215,0,0.15) !important;
+.bottom-nav { 
+  background: #165B33 !important; 
+  border: 2px solid #0E3D22 !important; 
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,215,0,0.15) !important; 
+  z-index: 9999 !important; /* Đảm bảo nằm trên cùng */
 }
 .nav-item { color: rgba(255, 255, 255, 0.55) !important; transition: color 0.2s; }
-.nav-item.active {
-  background: rgba(255, 215, 0, 0.15) !important;
-  color: #FFD700 !important;
-  text-shadow: 0 0 8px rgba(255,215,0,0.7);
-}
+.nav-item.active { background: rgba(255, 215, 0, 0.15) !important; color: #FFD700 !important; text-shadow: 0 0 8px rgba(255,215,0,0.7); }
 
-/* ═══════════════════════════════════════════════════════════════
-   📝 FORM
-   ═══════════════════════════════════════════════════════════════ */
-.form-control {
-  background: #F5F7FA !important;
-  border-color: #D8E0DC !important;
-  color: #1B2A20 !important;
-}
-.form-control:focus {
-  background: #FFFFFF !important;
-  border-color: #165B33 !important;
-  box-shadow: 0 0 0 3px rgba(22, 91, 51, 0.15) !important;
-}
+.form-control { background: #F5F7FA !important; border-color: #D8E0DC !important; color: #1B2A20 !important; }
+.form-control:focus { background: #FFFFFF !important; border-color: #165B33 !important; box-shadow: 0 0 0 3px rgba(22, 91, 51, 0.15) !important; }
 [data-theme="dark"] .form-control { background: #232B35 !important; border-color: #2F3A45 !important; color: #F8F9FA !important; }
-[data-theme="dark"] .form-control:focus {
-  background: #1A2028 !important;
-  border-color: #4ADE80 !important;
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.15) !important;
-}
+[data-theme="dark"] .form-control:focus { background: #1A2028 !important; border-color: #4ADE80 !important; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.15) !important; }
 .form-group label { font-family: 'Nunito', sans-serif !important; color: #4A5C50 !important; font-weight: 600 !important; }
 [data-theme="dark"] .form-group label { color: #B0BEC5 !important; }
 
-/* ═══════════════════════════════════════════════════════════════
-   🎨 DRAWER
-   ═══════════════════════════════════════════════════════════════ */
 .drawer-panel { background: #F5F7FA !important; }
 [data-theme="dark"] .drawer-panel { background: #1A2028 !important; }
-.drawer-user-info .avatar,
-.profile-item .avatar,
-#edit-name-avatar,
-.pin-icon {
-  background: linear-gradient(135deg, #C1121F, #8B0000) !important;
-  color: #FFD700 !important;
-  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25) !important;
-}
+.drawer-user-info .avatar, .profile-item .avatar, #edit-name-avatar, .pin-icon { background: linear-gradient(135deg, #C1121F, #8B0000) !important; color: #FFD700 !important; box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25) !important; }
 
-/* ═══════════════════════════════════════════════════════════════
-   📅 CALENDAR — hôm nay như ngôi sao
-   ═══════════════════════════════════════════════════════════════ */
-.cal-day.sunday       { background: #FFF8DC !important; color: #8B6914 !important; border-color: #D4AF37 !important; }
-.cal-day.has-holiday  { background: #FFE5E5 !important; color: #7F1D1D !important; border-color: #C1121F !important; }
-.cal-day.done-normal  { background: #E8F5EC !important; color: #14532D !important; border-color: #22C55E !important; }
-.cal-day.done-sunday  { background: #FFF8DC !important; color: #8B6914 !important; border-color: #D4AF37 !important; }
+.cal-day.sunday { background: #FFF8DC !important; color: #8B6914 !important; border-color: #D4AF37 !important; }
+.cal-day.has-holiday { background: #FFE5E5 !important; color: #7F1D1D !important; border-color: #C1121F !important; }
+.cal-day.done-normal { background: #E8F5EC !important; color: #14532D !important; border-color: #22C55E !important; }
+.cal-day.done-sunday { background: #FFF8DC !important; color: #8B6914 !important; border-color: #D4AF37 !important; }
 .cal-day.done-holiday { background: #FFE5E5 !important; color: #7F1D1D !important; border-color: #C1121F !important; }
-.cal-day.today {
-  box-shadow: 0 0 0 2.5px #FFD700, 0 0 16px rgba(255, 215, 0, 0.65) !important;
-  animation: noel-today-sparkle 2s ease-in-out infinite !important;
-}
+.cal-day.today { box-shadow: 0 0 0 2.5px #FFD700, 0 0 16px rgba(255, 215, 0, 0.65) !important; animation: noel-today-sparkle 2s ease-in-out infinite !important; }
 @keyframes noel-today-sparkle {
   0%, 100% { box-shadow: 0 0 0 2.5px #FFD700, 0 0 12px rgba(255,215,0,0.5); }
   50%      { box-shadow: 0 0 0 2.5px #FFD700, 0 0 24px rgba(255,215,0,1); }
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   📈 CHART / PROGRESS
-   ═══════════════════════════════════════════════════════════════ */
 .progress-fill { background: linear-gradient(90deg, #165B33, #22C55E, #FFD700) !important; background-size: 200% 100%; animation: noel-progress-shimmer 3s linear infinite; }
 @keyframes noel-progress-shimmer {
   0%   { background-position: 0% 50%; }
@@ -450,17 +364,19 @@
 }
 .chart-bar { background: linear-gradient(180deg, #22C55E, #165B33) !important; }
 
-/* ═══════════════════════════════════════════════════════════════
-   🍞 TOAST
-   ═══════════════════════════════════════════════════════════════ */
 .toast { background: #FFFFFF !important; border: 1px solid #D8E0DC !important; }
 [data-theme="dark"] .toast { background: #1A2028 !important; border-color: #2F3A45 !important; }
 
 /* ═══════════════════════════════════════════════════════════════
-   🌌 SPLASH — Đêm Giáng Sinh lung linh
+   🌌 SPLASH SCREEN (Đã FIX cứng vị trí, không bị trôi)
    ═══════════════════════════════════════════════════════════════ */
 #splash-screen {
-  background:
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+  width: 100vw !important; height: 100vh !important;
+  z-index: 99999 !important; /* Nằm trên mọi thứ khác */
+  background-color: #0E3D22 !important;
+  background-image:
     radial-gradient(circle at 15% 20%, rgba(255,255,255,0.85) 0%, transparent 1%),
     radial-gradient(circle at 35% 40%, rgba(255,255,255,0.7) 0%, transparent 1%),
     radial-gradient(circle at 55% 15%, rgba(255,255,255,0.9) 0%, transparent 1%),
@@ -469,32 +385,14 @@
     radial-gradient(circle at 25% 75%, rgba(255,255,255,0.8) 0%, transparent 1%),
     radial-gradient(circle at 65% 85%, rgba(255,255,255,0.7) 0%, transparent 1%),
     linear-gradient(135deg, #0E3D22 0%, #165B33 35%, #C1121F 75%, #8B0000 100%) !important;
-  animation: noel-splash-glow 3s ease-in-out infinite !important;
-}
-@keyframes noel-splash-glow {
-  0%, 100% { filter: brightness(1); }
-  50%      { filter: brightness(1.18) saturate(1.15); }
+  /* Đã bỏ animation để app có thể tự động ẩn (display:none / opacity:0) */
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   ♿ TÔN TRỌNG prefers-reduced-motion
-   ═══════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
-  .noel-snowflake,
-  .noel-star,
-  .noel-bulb,
-  .noel-bell,
-  .balance-card::before,
-  .btn-primary::after,
-  .balance-action-btn.primary::after,
-  .cal-tab.active::after,
-  .stat-card.highlight,
-  .cal-day.today,
-  .progress-fill,
-  .qa-gold,
-  .hero-header .greeting-label.noel-greeting,
-  .balance-amount, #home-salary,
-  #splash-screen {
+  .noel-snowflake, .noel-star, .noel-bulb, .noel-bell, .balance-card::before,
+  .btn-primary::after, .balance-action-btn.primary::after, .cal-tab.active::after,
+  .stat-card.highlight, .cal-day.today, .progress-fill, .qa-gold,
+  .hero-header .greeting-label.noel-greeting, .balance-amount, #home-salary {
     animation: none !important;
   }
 }

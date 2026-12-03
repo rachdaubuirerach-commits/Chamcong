@@ -1,22 +1,9 @@
 'use strict';
 
-/**
- * theme-noel.js — Giáng Sinh lung linh 🎄✨
- * - Tuyết rơi toàn màn hình
- * - Sao vàng lấp lánh
- * - Đèn LED chớp tắt trên header
- * - Chuông lắc lư cạnh lời chào
- * - Confetti chào mừng
- */
-
 (function () {
-  const DECORATED_FLAG = 'noelDecorated';
-
-  /* ────────── 1. Lời chào Giáng Sinh có chuông ────────── */
   function changeGreeting() {
     const heroLabel = document.querySelector('.hero-header .greeting-label');
-    if (!heroLabel) return;
-    if (heroLabel.dataset.noelChanged) return;
+    if (!heroLabel || heroLabel.dataset.noelChanged) return;
     heroLabel.dataset.noelChanged = '1';
 
     heroLabel.classList.add('noel-greeting');
@@ -26,13 +13,11 @@
       '<span class="noel-bell noel-bell-2">🔔</span>';
   }
 
-  /* ────────── 2. Tuyết rơi ────────── */
   function createSnowLayer() {
     if (document.querySelector('.noel-snow-layer')) return;
     const layer = document.createElement('div');
     layer.className = 'noel-snow-layer';
     layer.setAttribute('aria-hidden', 'true');
-
     const count = window.innerWidth < 600 ? 35 : 65;
     for (let i = 0; i < count; i++) {
       const flake = document.createElement('div');
@@ -49,13 +34,11 @@
     document.body.appendChild(layer);
   }
 
-  /* ────────── 3. Sao vàng lấp lánh ────────── */
   function createStarLayer() {
     if (document.querySelector('.noel-star-layer')) return;
     const layer = document.createElement('div');
     layer.className = 'noel-star-layer';
     layer.setAttribute('aria-hidden', 'true');
-
     const glyphs = ['✦', '✧', '★', '✶', '❋'];
     const count = window.innerWidth < 600 ? 12 : 20;
     for (let i = 0; i < count; i++) {
@@ -72,27 +55,21 @@
     document.body.appendChild(layer);
   }
 
-  /* ────────── 4. Đèn LED trên header ────────── */
   function addLightsStrip() {
     document.querySelectorAll('.hero-header, .page-header').forEach((header) => {
       if (header.querySelector('.noel-lights-strip')) return;
-      if (getComputedStyle(header).position === 'static') {
-        header.style.position = 'relative';
-      }
       const strip = document.createElement('div');
       strip.className = 'noel-lights-strip';
       strip.setAttribute('aria-hidden', 'true');
-
       const colors = ['#FFD700', '#EF4444', '#22C55E', '#3B82F6', '#EC4899', '#F59E0B'];
       const width = header.offsetWidth || window.innerWidth;
       const count = Math.min(40, Math.max(10, Math.floor(width / 22)));
-
       for (let i = 0; i < count; i++) {
         const c = colors[i % colors.length];
         const bulb = document.createElement('div');
         bulb.className = 'noel-bulb';
         bulb.style.background = c;
-        bulb.style.color = c; // cho box-shadow dùng currentColor
+        bulb.style.color = c;
         bulb.style.left = ((i + 0.5) / count * 100) + '%';
         bulb.style.animationDelay = (i * 0.15) + 's';
         strip.appendChild(bulb);
@@ -101,7 +78,6 @@
     });
   }
 
-  /* ────────── 5. Confetti chào mừng ────────── */
   function fireConfetti() {
     const emojis = ['🎄', '🎁', '⭐', '🔔', '❄️', '🎅', '✨', '🦌'];
     const count = window.innerWidth < 600 ? 14 : 22;
@@ -118,12 +94,10 @@
     }
   }
 
-  /* ────────── Tổng hợp decorate ────────── */
   let hasFired = false;
   function decorate(triggerConfetti) {
     changeGreeting();
     addLightsStrip();
-
     if (triggerConfetti && !hasFired) {
       hasFired = true;
       fireConfetti();
@@ -136,26 +110,19 @@
     decorate(triggerConfetti);
   }
 
-  /* ────────── Boot ────────── */
-  function boot() {
-    fullDecorate(true);
-  }
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 600));
+    document.addEventListener('DOMContentLoaded', () => setTimeout(() => fullDecorate(true), 600));
   } else {
-    setTimeout(boot, 600);
+    setTimeout(() => fullDecorate(true), 600);
   }
-  window.addEventListener('load', () => setTimeout(boot, 1000));
+  window.addEventListener('load', () => setTimeout(() => fullDecorate(true), 1000));
 
-  /* ────────── Wrap switchPage để re-inject khi điều hướng ────────── */
   let tries = 0;
   const interval = setInterval(() => {
     if (typeof window.switchPage === 'function' && !window.switchPage._noelWrapped) {
       const orig = window.switchPage;
       window.switchPage = function (p) {
         const r = orig.apply(this, arguments);
-        // Đảm bảo lớp tuyết + sao vẫn còn, và header được gắn đèn
         setTimeout(() => fullDecorate(false), 300);
         return r;
       };
