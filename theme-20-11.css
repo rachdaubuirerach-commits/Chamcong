@@ -1,22 +1,14 @@
 /* ═══════════════════════════════════════════════════════════════
-   theme-noel.css — Giáng Sinh Lung Linh (Bản Final Fix)
+   theme-noel.css — Giáng Sinh Lung Linh (Bản Fix Lỗi Z-Index & Màu)
    ═══════════════════════════════════════════════════════════════ */
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap');
 
-/* 🛠️ FIX LỖI LỆCH TRANG & ĐÈ NỘI DUNG */
-html {
+/* 🛠️ FIX LỖI LỆCH TRANG */
+html, body {
   overflow-x: hidden !important;
   width: 100% !important;
   max-width: 100vw !important;
-}
-
-body {
-  overflow-x: hidden !important;
-  width: 100% !important;
-  max-width: 100vw !important;
-  /* Thêm khoảng trống dưới đáy để thanh Bottom Nav không đè lên thẻ */
-  padding-bottom: 100px !important; 
 }
 
 /* ───────────── LIGHT MODE ───────────── */
@@ -124,7 +116,7 @@ body {
 .hero-header .greeting-label.noel-greeting {
   font-family: 'Dancing Script', cursive !important;
   font-size: clamp(15px, 4.5vw, 20px) !important;
-  white-space: nowrap !important; /* Chống rớt dòng */
+  white-space: nowrap !important;
   font-weight: 700 !important;
   color: #FFD700 !important;
   letter-spacing: 0.5px !important;
@@ -151,7 +143,7 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   🌨️ TUYẾT RƠI & SAO
+   🌨️ TUYẾT RƠI & SAO (Hạ z-index để không đè Bottom Sheet)
    ═══════════════════════════════════════════════════════════════ */
 .noel-snow-layer,
 .noel-star-layer {
@@ -160,9 +152,10 @@ body {
   width: 100vw; height: 100vh;
   pointer-events: none;
   overflow: hidden;
+  z-index: 100; /* Đặt thấp hơn modal của app để không bị đè lên bảng trượt */
 }
-.noel-snow-layer { z-index: 9990; }
-.noel-star-layer { z-index: 9991; }
+.noel-snow-layer { z-index: 100; }
+.noel-star-layer { z-index: 101; }
 
 .noel-snowflake {
   position: absolute;
@@ -196,7 +189,7 @@ body {
 .noel-confetti {
   position: fixed;
   pointer-events: none;
-  z-index: 9992;
+  z-index: 102;
   animation: noel-confetti-fall 2.8s cubic-bezier(0.25, 0.8, 0.5, 1) forwards;
   will-change: transform, opacity;
 }
@@ -330,7 +323,7 @@ body {
   background: #165B33 !important; 
   border: 2px solid #0E3D22 !important; 
   box-shadow: 0 8px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,215,0,0.15) !important; 
-  z-index: 9999 !important; /* Đảm bảo nằm trên cùng */
+  /* Đã xoá z-index: 9999 để nhường chỗ cho Bottom Sheet */
 }
 .nav-item { color: rgba(255, 255, 255, 0.55) !important; transition: color 0.2s; }
 .nav-item.active { background: rgba(255, 215, 0, 0.15) !important; color: #FFD700 !important; text-shadow: 0 0 8px rgba(255,215,0,0.7); }
@@ -346,10 +339,20 @@ body {
 [data-theme="dark"] .drawer-panel { background: #1A2028 !important; }
 .drawer-user-info .avatar, .profile-item .avatar, #edit-name-avatar, .pin-icon { background: linear-gradient(135deg, #C1121F, #8B0000) !important; color: #FFD700 !important; box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25) !important; }
 
+/* 🛠️ FIX MÀU LỊCH CHỦ NHẬT ĐI LÀM (Đổi thành màu Hồng) */
 .cal-day.sunday { background: #FFF8DC !important; color: #8B6914 !important; border-color: #D4AF37 !important; }
 .cal-day.has-holiday { background: #FFE5E5 !important; color: #7F1D1D !important; border-color: #C1121F !important; }
 .cal-day.done-normal { background: #E8F5EC !important; color: #14532D !important; border-color: #22C55E !important; }
-.cal-day.done-sunday { background: #FFF8DC !important; color: #8B6914 !important; border-color: #D4AF37 !important; }
+
+/* Đã sửa: CN đi làm sẽ là màu Hồng rực rỡ */
+.cal-day.done-sunday,
+.cal-day.sunday.done,
+.cal-day.sunday[class*="done"] { 
+  background: #FCE7F3 !important; 
+  color: #831843 !important; 
+  border-color: #DB2777 !important; 
+}
+
 .cal-day.done-holiday { background: #FFE5E5 !important; color: #7F1D1D !important; border-color: #C1121F !important; }
 .cal-day.today { box-shadow: 0 0 0 2.5px #FFD700, 0 0 16px rgba(255, 215, 0, 0.65) !important; animation: noel-today-sparkle 2s ease-in-out infinite !important; }
 @keyframes noel-today-sparkle {
@@ -368,13 +371,13 @@ body {
 [data-theme="dark"] .toast { background: #1A2028 !important; border-color: #2F3A45 !important; }
 
 /* ═══════════════════════════════════════════════════════════════
-   🌌 SPLASH SCREEN (Đã FIX cứng vị trí, không bị trôi)
+   🌌 SPLASH SCREEN (Giữ nguyên, đã fix cứng)
    ═══════════════════════════════════════════════════════════════ */
 #splash-screen {
   position: fixed !important;
   top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
   width: 100vw !important; height: 100vh !important;
-  z-index: 99999 !important; /* Nằm trên mọi thứ khác */
+  z-index: 99999 !important;
   background-color: #0E3D22 !important;
   background-image:
     radial-gradient(circle at 15% 20%, rgba(255,255,255,0.85) 0%, transparent 1%),
@@ -385,7 +388,6 @@ body {
     radial-gradient(circle at 25% 75%, rgba(255,255,255,0.8) 0%, transparent 1%),
     radial-gradient(circle at 65% 85%, rgba(255,255,255,0.7) 0%, transparent 1%),
     linear-gradient(135deg, #0E3D22 0%, #165B33 35%, #C1121F 75%, #8B0000 100%) !important;
-  /* Đã bỏ animation để app có thể tự động ẩn (display:none / opacity:0) */
 }
 
 @media (prefers-reduced-motion: reduce) {
