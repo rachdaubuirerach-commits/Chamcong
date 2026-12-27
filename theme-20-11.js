@@ -1,132 +1,105 @@
+/* 
+   theme-newyear.js ó Hiu ng Tt Dng Lch 2027
+   Confetti giy m‡u + c‚u ch‡o nm mi
+    */
 'use strict';
 
 (function () {
-  function changeGreeting() {
-    const heroLabel = document.querySelector('.hero-header .greeting-label');
-    if (!heroLabel || heroLabel.dataset.noelChanged) return;
-    heroLabel.dataset.noelChanged = '1';
+  // i th‡nh false nu bn KH‘NG mun confetti ri
+  const ENABLE_CONFETTI = true;
 
-    heroLabel.classList.add('noel-greeting');
-    heroLabel.innerHTML =
-      '<span class="noel-bell">üîî</span>' +
-      '<span>Ch√∫c M·ª´ng Gi√°ng Sinh</span>' +
-      '<span class="noel-bell noel-bell-2">üîî</span>';
-  }
+  const CONFETTI_COLORS = ['#8B5CF6', '#EC4899', '#FCD34D', '#FFFFFF', '#A78BFA'];
 
-  function createSnowLayer() {
-    if (document.querySelector('.noel-snow-layer')) return;
+  /*  CONFETTI  */
+  function createConfetti() {
+    if (!ENABLE_CONFETTI) return;
+    if (document.querySelector('.ny-confetti-layer')) return;
+
     const layer = document.createElement('div');
-    layer.className = 'noel-snow-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    const count = window.innerWidth < 600 ? 35 : 65;
+    layer.className = 'ny-confetti-layer';
+    layer.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;overflow:hidden;z-index:99;';
+
+    // CSS animation
+    if (!document.getElementById('ny-confetti-css')) {
+      const style = document.createElement('style');
+      style.id = 'ny-confetti-css';
+      style.textContent = `
+        @keyframes ny-fall {
+          0%   { transform: translateY(-10vh) rotate(0deg) scale(0.8); opacity: 0; }
+          10%  { opacity: 1; }
+          90%  { opacity: 0.7; }
+          100% { transform: translateY(110vh) rotate(360deg) scale(1); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ny-confetti-piece { display: none !important; }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const count = window.innerWidth < 600 ? 30 : 50;
+
     for (let i = 0; i < count; i++) {
-      const flake = document.createElement('div');
-      flake.className = 'noel-snowflake';
-      const size = 2 + Math.random() * 5;
-      flake.style.width = size + 'px';
-      flake.style.height = size + 'px';
-      flake.style.left = Math.random() * 100 + '%';
-      flake.style.animationDuration = (8 + Math.random() * 14) + 's';
-      flake.style.animationDelay = (Math.random() * 12) + 's';
-      flake.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
-      layer.appendChild(flake);
+      const c = document.createElement('div');
+      c.className = 'ny-confetti-piece';
+      const sizeW = Math.random() * 6 + 4;
+      const sizeH = Math.random() * 10 + 5;
+      const isCircle = Math.random() > 0.5;
+
+      c.style.cssText = `
+        position: absolute;
+        top: -20px;
+        left: ${Math.random() * 100}vw;
+        width: ${sizeW}px;
+        height: ${sizeH}px;
+        background: ${CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)]};
+        border-radius: ${isCircle ? '50%' : '2px'};
+        animation: ny-fall ${Math.random() * 3 + 4}s linear infinite;
+        animation-delay: ${Math.random() * 5}s;
+        opacity: 0.85;
+        will-change: transform;
+      `;
+      layer.appendChild(c);
     }
     document.body.appendChild(layer);
   }
 
-  function createStarLayer() {
-    if (document.querySelector('.noel-star-layer')) return;
-    const layer = document.createElement('div');
-    layer.className = 'noel-star-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    const glyphs = ['‚ú¶', '‚úß', '‚òÖ', '‚ú∂', '‚ùã'];
-    const count = window.innerWidth < 600 ? 12 : 20;
-    for (let i = 0; i < count; i++) {
-      const star = document.createElement('div');
-      star.className = 'noel-star';
-      star.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-      star.style.left = Math.random() * 100 + '%';
-      star.style.top = Math.random() * 100 + '%';
-      star.style.fontSize = (8 + Math.random() * 12) + 'px';
-      star.style.animationDuration = (1.8 + Math.random() * 2.5) + 's';
-      star.style.animationDelay = (Math.random() * 3) + 's';
-      layer.appendChild(star);
+  /*  GREETING  */
+  function applyGreeting() {
+    const label = document.querySelector('.hero-header .greeting-label');
+    if (label) {
+      label.textContent = 'Happy New Year 2027';
     }
-    document.body.appendChild(layer);
+
+    // m bo khÙng cÛ c‚u th Tt NguyÍn ·n sÛt li
+    const oldPoem = document.getElementById('tet-poem-line');
+    if (oldPoem) oldPoem.remove();
   }
 
-  function addLightsStrip() {
-    document.querySelectorAll('.hero-header, .page-header').forEach((header) => {
-      if (header.querySelector('.noel-lights-strip')) return;
-      const strip = document.createElement('div');
-      strip.className = 'noel-lights-strip';
-      strip.setAttribute('aria-hidden', 'true');
-      const colors = ['#FFD700', '#EF4444', '#22C55E', '#3B82F6', '#EC4899', '#F59E0B'];
-      const width = header.offsetWidth || window.innerWidth;
-      const count = Math.min(40, Math.max(10, Math.floor(width / 22)));
-      for (let i = 0; i < count; i++) {
-        const c = colors[i % colors.length];
-        const bulb = document.createElement('div');
-        bulb.className = 'noel-bulb';
-        bulb.style.background = c;
-        bulb.style.color = c;
-        bulb.style.left = ((i + 0.5) / count * 100) + '%';
-        bulb.style.animationDelay = (i * 0.15) + 's';
-        strip.appendChild(bulb);
-      }
-      header.appendChild(strip);
-    });
-  }
-
-  function fireConfetti() {
-    const emojis = ['üéÑ', 'üéÅ', '‚≠ê', 'üîî', '‚ùÑÔ∏è', 'üéÖ', '‚ú®', 'ü¶å'];
-    const count = window.innerWidth < 600 ? 14 : 22;
-    for (let i = 0; i < count; i++) {
-      const el = document.createElement('div');
-      el.className = 'noel-confetti';
-      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      el.style.left = (15 + Math.random() * 70) + '%';
-      el.style.top = '10%';
-      el.style.fontSize = (14 + Math.random() * 16) + 'px';
-      el.style.animationDelay = (Math.random() * 0.4) + 's';
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
-    }
-  }
-
-  let hasFired = false;
-  function decorate(triggerConfetti) {
-    changeGreeting();
-    addLightsStrip();
-    if (triggerConfetti && !hasFired) {
-      hasFired = true;
-      fireConfetti();
-    }
-  }
-
-  function fullDecorate(triggerConfetti) {
-    createSnowLayer();
-    createStarLayer();
-    decorate(triggerConfetti);
+  /*  INIT  */
+  function init() {
+    applyGreeting();
+    createConfetti();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(() => fullDecorate(true), 600));
+    document.addEventListener('DOMContentLoaded', () => setTimeout(init, 600));
   } else {
-    setTimeout(() => fullDecorate(true), 600);
+    setTimeout(init, 600);
   }
-  window.addEventListener('load', () => setTimeout(() => fullDecorate(true), 1000));
+  window.addEventListener('load', init);
 
+  // Re-apply khi chuyn tab
   let tries = 0;
   const interval = setInterval(() => {
-    if (typeof window.switchPage === 'function' && !window.switchPage._noelWrapped) {
+    if (typeof window.switchPage === 'function' && !window.switchPage._nyWrapped) {
       const orig = window.switchPage;
       window.switchPage = function (p) {
         const r = orig.apply(this, arguments);
-        setTimeout(() => fullDecorate(false), 300);
+        setTimeout(init, 300);
         return r;
       };
-      window.switchPage._noelWrapped = true;
+      window.switchPage._nyWrapped = true;
       clearInterval(interval);
     }
     if (++tries > 40) clearInterval(interval);
