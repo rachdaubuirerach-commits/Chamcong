@@ -1,0 +1,415 @@
+/* ═══════════════════════════════════════════════════════════════
+   theme-newyear.css — Tết Dương Lịch (Midnight Countdown - Tím/Hồng)
+   Bản Hoàn Thiện 2027: Đồng bộ cấu trúc Tết Nguyên Đán
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Montserrat:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+
+/* 🛠️ CHỐNG LỆCH TRANG */
+html, body {
+  overflow-x: hidden !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+}
+
+/* ───────────── BẢNG MÀU (MIDNIGHT PARTY) ───────────── */
+:root, [data-theme="light"] {
+  --primary: #8B5CF6;           /* Tím Violet */
+  --primary-dark: #4C1D95;      /* Tím than đậm */
+  --primary-light: #F3E8FF;     /* Tím nhạt */
+  --primary-glow: rgba(139, 92, 246, 0.35);
+  --accent: #EC4899;            /* Hồng Neon */
+  --gold: #FCD34D;              /* Vàng Ánh Kim */
+  --gold-bright: #FDE68A;
+  
+  --bg: #F8F5FF;                /* Nền Tím siêu nhạt */
+  --surface: #FFFFFF;
+  --surface-2: #F3E8FF;
+  --surface-3: #E9D5FF;
+  --text-1: #1E1B4B;
+  --text-2: #6B7280;
+  --text-3: #9CA3AF;
+  --border: #DDD6FE;
+}
+
+[data-theme="dark"] {
+  --primary: #A78BFA;
+  --primary-dark: #2E1065;
+  --primary-light: #2E1065;
+  --primary-glow: rgba(167, 139, 250, 0.4);
+  --accent: #F472B6;
+  --gold: #FCD34D;
+  --gold-bright: #FEF08A;
+  
+  --bg: #0F0A1A;                /* Đêm thẳm */
+  --surface: #1A1028;
+  --surface-2: #241436;
+  --surface-3: #331B4D;
+  --text-1: #F8FAFC;
+  --text-2: #D8B4FE;
+  --text-3: #A78BFA;
+  --border: #4C1D95;
+}
+
+/* ───────────── HỌA TIẾT NỀN (LẤP LÁNH) ───────────── */
+body {
+  background-color: var(--bg) !important;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.05) 2px, transparent 2px),
+    radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.05) 2px, transparent 2px) !important;
+  background-size: 60px 60px, 80px 80px !important;
+}
+[data-theme="dark"] body {
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(252, 211, 77, 0.08) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 80% 70%, rgba(167, 139, 250, 0.08) 1.5px, transparent 1.5px) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   🎆 HEADER (Pháo Hoa Rực Rỡ)
+   ═══════════════════════════════════════════════════════════════ */
+.hero-header, .page-header {
+  background: 
+    radial-gradient(circle at 100% 0%, rgba(236, 72, 153, 0.3), transparent 60%),
+    linear-gradient(135deg, #6D28D9 0%, #4C1D95 50%, #2E1065 100%) !important;
+  border-top: 3px double var(--gold) !important;
+  border-bottom: 4px double var(--gold) !important;
+  box-shadow: 0 8px 32px rgba(76, 29, 149, 0.6) !important;
+  position: relative;
+  overflow: hidden !important;
+}
+
+/* Họa tiết Pháo Hoa in chìm */
+.hero-header::before, .page-header::before {
+  content: '' !important;
+  position: absolute;
+  top: 50%;
+  right: -20px;
+  transform: translateY(-50%);
+  width: 180px;
+  height: 180px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g stroke='%23FCD34D' stroke-width='2' stroke-linecap='round' fill='none'><circle cx='50' cy='50' r='10'/><path d='M50 5 L50 20 M50 80 L50 95 M5 50 L20 50 M80 50 L95 50 M18 18 L28 28 M72 72 L82 82 M18 82 L28 72 M72 28 L82 18'/></g><circle cx='50' cy='50' r='3' fill='%23FCD34D'/></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Lưới mờ */
+.hero-header::after, .page-header::after {
+  content: '' !important;
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><path d='M0 20 L40 20 M20 0 L20 40' stroke='%23FCD34D' stroke-width='0.5' opacity='0.1'/></svg>");
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-header > *, .page-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-header .brand-name {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 900 !important;
+  color: var(--gold-bright) !important;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 10px rgba(252, 211, 77, 0.5);
+}
+
+.hero-header .brand-logo {
+  background: linear-gradient(135deg, var(--gold), #F59E0B) !important;
+  color: #4C1D95 !important;
+  box-shadow: 0 0 0 2px rgba(252, 211, 77, 0.5), 0 4px 12px rgba(0,0,0,0.4) !important;
+}
+
+.hero-header .greeting-label {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  color: #FBCFE8 !important;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-header .greeting-name {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 800 !important;
+  color: #F8FAFC !important;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.page-header .page-title {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 900 !important;
+  color: var(--gold-bright) !important;
+}
+.page-header .page-header-label {
+  color: var(--gold-bright) !important;
+  letter-spacing: 2.5px;
+  font-weight: 800;
+}
+.page-header .page-subtitle {
+  color: rgba(248, 250, 252, 0.7) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   💰 BALANCE CARD (Đen Huyền Bí & Viền Vàng Kép)
+   ═══════════════════════════════════════════════════════════════ */
+.balance-card {
+  background: linear-gradient(135deg, #1A1028 0%, #0F0A1A 50%, #1A1028 100%) !important;
+  border: 3px double var(--gold) !important;
+  box-shadow: 
+    0 16px 48px rgba(76, 29, 149, 0.5),
+    0 4px 12px rgba(0,0,0,0.8),
+    inset 0 0 0 6px rgba(15, 10, 26, 1),
+    inset 0 0 0 7px rgba(252, 211, 77, 0.3) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Họa tiết Pháo Hoa góc thẻ */
+.balance-card::before {
+  content: '' !important;
+  position: absolute;
+  bottom: -30px;
+  right: -30px;
+  width: 200px;
+  height: 200px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g stroke='%23FCD34D' stroke-width='1.5' fill='none'><circle cx='50' cy='50' r='40'/><circle cx='50' cy='50' r='30' stroke-dasharray='4 4'/><path d='M50 10 L50 90 M10 50 L90 50 M20 20 L80 80 M20 80 L80 20'/></g></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Đường kẻ chỉ vàng */
+.balance-card::after {
+  content: '' !important;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  pointer-events: none;
+}
+
+.balance-card > * { position: relative; z-index: 1; }
+
+.balance-label {
+  color: var(--gold-bright) !important;
+  font-family: 'Montserrat', sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.9;
+}
+
+/* Vạch kẻ bên trái chữ Lương (đè Phase C) */
+.balance-label::before {
+  background: linear-gradient(180deg, var(--gold-bright), var(--accent)) !important;
+  box-shadow: 0 1px 3px rgba(236, 72, 153, 0.5) !important;
+}
+
+/* Ép chữ số dư thành màu Vàng Sáng (đè Phase C - fix tệp màu) */
+.balance-amount, #home-salary {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 900 !important;
+  color: var(--gold-bright) !important;
+  -webkit-text-fill-color: var(--gold-bright) !important;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  text-shadow: 0 0 20px rgba(252, 211, 77, 0.6), 0 2px 4px rgba(0,0,0,0.8) !important;
+  letter-spacing: -0.5px;
+}
+
+.balance-sub {
+  color: rgba(252, 211, 77, 0.7) !important;
+  font-weight: 600;
+}
+
+.balance-header .eye-btn {
+  background: rgba(252, 211, 77, 0.15) !important;
+  color: var(--gold-bright) !important;
+  border: 1px solid rgba(252, 211, 77, 0.3) !important;
+}
+.balance-header .eye-btn svg {
+  stroke: var(--gold-bright) !important;
+}
+
+/* Nút hành động */
+.balance-action-btn.primary, 
+.btn-primary,
+#page-worklog .btn-primary {
+  background: linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid var(--gold) !important;
+  box-shadow: 0 4px 16px rgba(236, 72, 153, 0.4), inset 0 1px 0 rgba(255,255,255,0.2) !important;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.balance-action-btn.secondary {
+  background: transparent !important;
+  color: var(--gold-bright) !important;
+  border: 1.5px solid rgba(252, 211, 77, 0.4) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ⚡ QUICK ACTIONS & CARDS
+   ═══════════════════════════════════════════════════════════════ */
+.quick-action, .card {
+  background: var(--surface) !important;
+  border: 1.5px solid var(--border) !important;
+  box-shadow: 0 2px 12px rgba(76, 29, 149, 0.06) !important;
+}
+[data-theme="dark"] .quick-action, [data-theme="dark"] .card {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.5) !important;
+}
+
+.quick-action span { color: var(--text-2) !important; font-weight: 700; }
+
+/* Icon quick actions */
+.qa-blue, .qa-purple { 
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%) !important; 
+  color: #FFFFFF !important;
+  border: 1px solid rgba(252, 211, 77, 0.3) !important;
+}
+.qa-gold { 
+  background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%) !important; 
+  color: #4C1D95 !important;
+  border: 1px solid rgba(76, 29, 149, 0.3) !important;
+}
+.qa-green { 
+  background: linear-gradient(135deg, #10B981 0%, #047857 100%) !important; 
+  color: #FFFFFF !important;
+}
+
+/* Họa tiết Ngôi Sao góc phải các Card */
+.card { position: relative; overflow: hidden; }
+.card::after {
+  content: '' !important;
+  position: absolute;
+  top: 10px; right: 10px; width: 40px; height: 40px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 10 L60 40 L90 50 L60 60 L50 90 L40 60 L10 50 L40 40 Z' fill='none' stroke='%23FCD34D' stroke-width='2'/></svg>");
+  background-size: contain; background-repeat: no-repeat;
+  opacity: 0.1; pointer-events: none; z-index: 0;
+}
+.card > * { position: relative; z-index: 1; }
+
+.card-header { font-family: 'Playfair Display', serif !important; color: var(--primary) !important; font-weight: 800; }
+[data-theme="dark"] .card-header { color: var(--gold-bright) !important; }
+
+.card-header .icon { background: var(--primary-light) !important; color: var(--primary) !important; }
+[data-theme="dark"] .card-header .icon { background: rgba(252, 211, 77, 0.15) !important; color: var(--gold-bright) !important; }
+
+.section-header h3 { font-family: 'Playfair Display', serif !important; color: var(--primary) !important; font-weight: 800; }
+.section-header h3::before { background: linear-gradient(180deg, var(--gold), var(--primary)) !important; }
+[data-theme="dark"] .section-header h3 { color: var(--gold-bright) !important; }
+.section-header span { color: var(--primary) !important; font-weight: 800; }
+
+/* ═══════════════════════════════════════════════════════════════
+   🧭 BOTTOM NAV
+   ═══════════════════════════════════════════════════════════════ */
+.bottom-nav {
+  background: #0F0A1A !important;
+  border: 2px solid var(--gold) !important;
+  box-shadow: 
+    0 0 40px rgba(252, 211, 77, 0.15),
+    0 -4px 20px rgba(0,0,0,0.8) !important;
+}
+.nav-item { color: rgba(248, 250, 252, 0.4) !important; font-weight: 700; }
+.nav-item.active {
+  color: var(--gold-bright) !important;
+  background: rgba(139, 92, 246, 0.25) !important;
+  box-shadow: inset 0 0 0 1px rgba(252, 211, 77, 0.4) !important;
+}
+.nav-item.active svg { filter: drop-shadow(0 0 6px rgba(252, 211, 77, 0.6)); }
+
+/* ═══════════════════════════════════════════════════════════════
+   📝 FORM & DRAWER
+   ═══════════════════════════════════════════════════════════════ */
+.form-control { background: var(--surface-2) !important; border-color: var(--border) !important; color: var(--text-1) !important; }
+.form-control:focus { background: var(--surface) !important; border-color: var(--primary) !important; box-shadow: 0 0 0 3px var(--primary-glow) !important; }
+[data-theme="dark"] .form-control:focus { border-color: var(--gold) !important; box-shadow: 0 0 0 3px rgba(252, 211, 77, 0.25) !important; }
+.form-group label { color: var(--text-2) !important; font-weight: 700; }
+
+.drawer-panel { background: var(--bg) !important; }
+[data-theme="dark"] .drawer-panel { background: var(--surface) !important; }
+.drawer-item { color: var(--text-1) !important; }
+.drawer-item:active { background: var(--surface-2) !important; }
+.drawer-user-info .avatar, .profile-item .avatar, #edit-name-avatar, .pin-icon {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%) !important;
+  color: var(--gold-bright) !important;
+  box-shadow: 0 0 0 3px rgba(252, 211, 77, 0.4), 0 4px 12px rgba(139, 92, 246, 0.4) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   📅 CALENDAR (Fix nút chuyển tab & ngày hôm nay)
+   ═══════════════════════════════════════════════════════════════ */
+.cal-tab.active {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--gold) !important;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4) !important;
+}
+
+.cal-day.today::before, .cal-day.today::after { display: none !important; }
+.cal-day.today {
+  background: linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%) !important;
+  color: #FFFFFF !important;
+  border: 2px solid var(--gold) !important;
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.5) !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+.cal-day.sunday { background: rgba(139, 92, 246, 0.1) !important; color: var(--primary) !important; border-color: var(--primary) !important; }
+.cal-day.done-normal { background: #E8F5EC !important; color: #14532D !important; border-color: #22C55E !important; }
+.cal-day.done-sunday { background: #FCE7F3 !important; color: #831843 !important; border-color: #DB2777 !important; }
+.cal-day.done-holiday { background: #FFE5E5 !important; color: #7F1D1D !important; border-color: #EF4444 !important; }
+.cal-day.has-holiday { background: #FFEBEE !important; color: var(--primary) !important; border-color: var(--primary) !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   📊 FIX LỖI BIỂU ĐỒ & MỤC TIÊU THÁNG
+   ═══════════════════════════════════════════════════════════════ */
+.chart-bar { background: linear-gradient(180deg, #EC4899 0%, #8B5CF6 100%) !important; }
+#chart-shifts svg circle:nth-child(2) { stroke: #8B5CF6 !important; }
+#ringGrad stop:first-child { stop-color: #8B5CF6 !important; }
+#ringGrad stop:last-child { stop-color: #EC4899 !important; }
+.progress-fill { background: linear-gradient(90deg, #8B5CF6, #EC4899, var(--gold)) !important; }
+
+#goal-body > div:first-child > span:first-child { color: var(--primary) !important; font-weight: 900 !important; }
+[data-theme="dark"] #goal-body > div:first-child > span:first-child { color: var(--gold-bright) !important; }
+
+.stat-card.highlight {
+  background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%) !important;
+  border: 1.5px solid var(--gold) !important;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4) !important;
+}
+.stat-card.highlight .stat-label { color: rgba(252, 211, 77, 0.9) !important; }
+.stat-card.highlight .stat-val { color: #FFFFFF !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   🌌 SPLASH SCREEN
+   ═══════════════════════════════════════════════════════════════ */
+#splash-screen {
+  position: fixed !important; inset: 0 !important;
+  width: 100vw !important; height: 100vh !important;
+  z-index: 99999 !important; touch-action: none !important; overscroll-behavior: none !important;
+  background: 
+    radial-gradient(circle at 50% 30%, rgba(236, 72, 153, 0.2), transparent 60%),
+    linear-gradient(135deg, #2E1065 0%, #6D28D9 50%, #4C1D95 100%) !important;
+}
+#splash-screen .splash-logo svg circle { fill: #8B5CF6 !important; }
+#splash-screen .splash-logo svg path { stroke: var(--gold-bright) !important; }
+#splash-screen .splash-title span { color: var(--gold-bright) !important; }
+#splash-screen .splash-sub { color: rgba(252, 211, 77, 0.85) !important; }
+#splash-screen .splash-fill { background: var(--gold) !important; }

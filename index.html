@@ -3,19 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#142B49">
+<meta name="theme-color" content="#005BAA">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
-<title>LVP Workforce</title>
+<title>TimeTracker</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="style-effects.css">
 <link rel="stylesheet" href="ios-safe-area-fix.css">
-<link rel="stylesheet" href="style-polish.css">
+<link rel="stylesheet" href="theme-20-11.css">
 </head>
 <body data-page="home">
 
-<!-- ═══════ SVG SPRITE ═══════ -->
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
@@ -43,7 +42,6 @@
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
 <symbol id="i-chev-l" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
 <symbol id="i-chev-r" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
-<symbol id="i-chev-d" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
 <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
@@ -67,30 +65,26 @@
 <symbol id="i-printer" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
-<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
-<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
-<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
-<symbol id="i-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#142B49"/><path d="M9 10h3v10h7v3H9z" fill="#20B8C8"/><circle cx="22" cy="15" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"/><path d="M22 13v2l1.4 1" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="i-chev-double" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></symbol>
 </svg>
 
-<!-- ═══════ SPLASH ═══════ -->
 <div id="splash-screen" role="status" aria-label="Đang tải">
   <div class="splash-inner">
     <div class="splash-logo">
-      <svg width="72" height="72" viewBox="0 0 32 32"><use href="#i-logo"/></svg>
+      <svg width="88" height="88" viewBox="0 0 88 88">
+        <rect width="88" height="88" rx="24" fill="#FFC933"/>
+        <circle cx="44" cy="44" r="28" fill="#003B71"/>
+        <path d="M30 44L39 53L58 32" stroke="#FFC933" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
     </div>
-    <h1 class="splash-title">LVP <span>Workforce</span></h1>
-    <p class="splash-sub">Precision · Transparency · Control</p>
+    <h1 class="splash-title">Time<span>Tracker</span></h1>
+    <p class="splash-sub">Chấm công & Lương</p>
     <div class="splash-bar"><div class="splash-fill"></div></div>
   </div>
 </div>
 
-<!-- ═══════ PIN LOCK ═══════ -->
 <div id="pin-lock" class="pin-lock hidden" role="dialog" aria-modal="true" aria-label="Khóa PIN">
   <div class="pin-box">
-    <div class="pin-icon"><svg width="36" height="36"><use href="#i-lock"/></svg></div>
+    <div class="pin-icon"><svg width="40" height="40"><use href="#i-lock"/></svg></div>
     <h2>Nhập mã PIN</h2>
     <p class="pin-hint">Nhập 4 số để mở khóa</p>
     <div class="pin-dots" id="pin-dots" aria-live="polite"><span></span><span></span><span></span><span></span></div>
@@ -106,656 +100,263 @@
   </div>
 </div>
 
-<!-- ═══════ TOAST ═══════ -->
 <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 <div id="confetti-layer" aria-hidden="true"></div>
 
-<!-- ═══════════════════════════════════════════════════════════
-     SHELL — Sidebar + Main
-     ═══════════════════════════════════════════════════════════ -->
-<div class="app-shell" id="app-shell">
-
-  <!-- ─── SIDEBAR ─── -->
-  <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
-    <div class="sidebar-head">
-      <div class="sidebar-brand" onclick="switchPage('home')" role="button" tabindex="0">
-        <svg width="32" height="32" viewBox="0 0 32 32"><use href="#i-logo"/></svg>
-        <div class="sidebar-brand-text">
-          <div class="sidebar-brand-title">LVP</div>
-          <div class="sidebar-brand-sub">Workforce</div>
+<!-- ══════════ HOME ══════════ -->
+<section id="page-home" class="page active">
+  <div class="hero-header">
+    <div class="app-bar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="#003B71"/>
+            <path d="M8 12L11 15L16 9" stroke="#FFC933" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
         </div>
+        <div class="brand-name">TimeTracker</div>
       </div>
-      <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Thu gọn / mở rộng">
-        <svg width="16" height="16"><use href="#i-chev-double"/></svg>
+      <div class="app-bar-actions">
+        <button class="app-bar-btn" onclick="toggleTheme()" aria-label="Đổi giao diện"><svg width="18" height="18"><use href="#i-moon"/></svg></button>
+        <button class="app-bar-btn" onclick="openDrawer()" aria-label="Mở menu"><svg width="18" height="18"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+
+    <div class="greeting">
+      <div class="greeting-label">Xin chào 👋</div>
+      <div class="greeting-name" id="home-name">Người dùng</div>
+    </div>
+  </div>
+
+  <div class="balance-card">
+    <div class="balance-header">
+      <span class="balance-label">Lương dự kiến tháng này</span>
+      <button class="eye-btn" onclick="toggleBalanceVisibility()" id="balance-eye" aria-label="Ẩn/hiện số dư">
+        <svg width="18" height="18"><use href="#i-eye"/></svg>
       </button>
     </div>
-
-    <div class="sidebar-tagline">Workforce Management</div>
-
-    <nav class="sidebar-nav">
-      <div class="nav-group-label">Workspace</div>
-
-      <div class="nav-item active" data-page="home" onclick="switchPage('home')" role="button" tabindex="0">
-        <svg width="18" height="18"><use href="#i-home"/></svg>
-        <span class="nav-label">Tổng quan</span>
-      </div>
-      <div class="nav-item" data-page="worklog" onclick="switchPage('worklog')" role="button" tabindex="0">
-        <svg width="18" height="18"><use href="#i-edit"/></svg>
-        <span class="nav-label">Chấm công</span>
-      </div>
-      <div class="nav-item" data-page="calendar" onclick="switchPage('calendar')" role="button" tabindex="0">
-        <svg width="18" height="18"><use href="#i-cal"/></svg>
-        <span class="nav-label">Lịch làm việc</span>
-      </div>
-      <div class="nav-item" data-page="leave" onclick="switchPage('leave')" role="button" tabindex="0">
-        <svg width="18" height="18"><use href="#i-flag"/></svg>
-        <span class="nav-label">Nghỉ phép</span>
-      </div>
-      <div class="nav-item" data-page="payroll" onclick="switchPage('payroll')" role="button" tabindex="0">
-        <svg width="18" height="18"><use href="#i-wallet"/></svg>
-        <span class="nav-label">Tiền lương</span>
-      </div>
-      <div class="nav-item" data-page="stats" onclick="switchPage('stats')" role="button" tabindex="0">
-        <svg width="18" height="18"><use href="#i-chart"/></svg>
-        <span class="nav-label">Thống kê</span>
-      </div>
-      <div class="nav-item" data-page="reports" onclick="switchPage('reports')" role="button" tabindex="0">
-        <svg width="18" height="18"><use href="#i-file"/></svg>
-        <span class="nav-label">Báo cáo</span>
-      </div>
-
-      <div class="nav-group-label">System</div>
-
-      <div class="nav-item" data-page="profile" onclick="switchPage('profile')" role="button" tabindex="0">
-        <svg width="18" height="18"><use href="#i-user"/></svg>
-        <span class="nav-label">Hồ sơ cá nhân</span>
-      </div>
-      <div class="nav-item" data-page="datacenter" onclick="switchPage('datacenter')" role="button" tabindex="0">
-        <svg width="18" height="18"><use href="#i-database"/></svg>
-        <span class="nav-label">Trung tâm dữ liệu</span>
-      </div>
-      <div class="nav-item" data-page="settings" onclick="switchPage('settings')" role="button" tabindex="0">
-        <svg width="18" height="18"><use href="#i-settings"/></svg>
-        <span class="nav-label">Cài đặt</span>
-      </div>
-      <div class="nav-item" data-page="help" onclick="switchPage('help')" role="button" tabindex="0">
-        <svg width="18" height="18"><use href="#i-help"/></svg>
-        <span class="nav-label">Trợ giúp</span>
-      </div>
-    </nav>
-
-    <div class="sidebar-foot">
-      <div class="sidebar-status">
-        <span class="status-dot"></span>
-        <span>Offline · Dữ liệu cục bộ</span>
-      </div>
-      <div class="sidebar-version">LVP Workforce 1.0</div>
+    <div class="balance-amount" id="home-salary">0 đ</div>
+    <div class="balance-sub" id="home-money-sub">0 ngày · 0h</div>
+    <div class="balance-actions">
+      <button class="balance-action-btn primary" onclick="quickCheckIn()">
+        <svg width="16" height="16"><use href="#i-check"/></svg>
+        <span>Chấm công</span>
+      </button>
+      <button class="balance-action-btn secondary" onclick="markAbsent()">
+        <svg width="16" height="16"><use href="#i-x"/></svg>
+        <span>Nghỉ</span>
+      </button>
     </div>
-  </aside>
-
-  <!-- ─── MAIN ─── -->
-  <div class="main-area">
-
-    <!-- ─── TOPBAR ─── -->
-    <header class="topbar" id="topbar">
-      <div class="topbar-left">
-        <button class="icon-btn mobile-only" onclick="openMobileMenu()" aria-label="Mở menu">
-          <svg width="20" height="20"><use href="#i-menu"/></svg>
-        </button>
-        <div class="topbar-title-block">
-          <nav class="breadcrumb" id="topbar-breadcrumb" aria-label="Breadcrumb">
-            <span class="bc-item">LVP Workforce</span>
-            <span class="bc-sep">/</span>
-            <span class="bc-current">Tổng quan</span>
-          </nav>
-          <h1 class="topbar-title" id="topbar-title">Tổng quan</h1>
-        </div>
-      </div>
-      <div class="topbar-right">
-        <button class="icon-btn" onclick="openGlobalSearch()" aria-label="Tìm kiếm">
-          <svg width="18" height="18"><use href="#i-search"/></svg>
-        </button>
-        <button class="icon-btn" onclick="toast('Chưa có thông báo mới', 'info')" aria-label="Thông báo">
-          <svg width="18" height="18"><use href="#i-bell"/></svg>
-          <span class="badge-dot"></span>
-        </button>
-        <button class="icon-btn" onclick="toggleTheme()" aria-label="Đổi giao diện">
-          <svg width="18" height="18"><use href="#i-moon"/></svg>
-        </button>
-        <button class="topbar-avatar" onclick="openProfileMenu()" aria-label="Menu hồ sơ">
-          <span id="topbar-avatar-letter">N</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- ─── CONTENT ─── -->
-    <main class="content-area" id="content-area">
-
-      <!-- ═══════ HOME ═══════ -->
-      <section id="page-home" class="page active">
-        <div class="page-head">
-          <div>
-            <h2 class="page-title">Tổng quan</h2>
-            <p class="page-subtitle">Theo dõi hoạt động chấm công và thu nhập của bạn</p>
-          </div>
-          <div class="page-actions">
-            <div class="month-picker">
-              <select id="home-month-select" class="form-control" onchange="renderHome()" aria-label="Tháng"></select>
-              <input type="number" id="home-year-input" class="form-control" min="2000" max="2100" onchange="renderHome()" aria-label="Năm">
-            </div>
-            <button class="btn btn-secondary" onclick="refreshHome()">
-              <svg width="16" height="16"><use href="#i-refresh"/></svg>
-              <span class="btn-label">Làm mới</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="stat-grid stat-grid-4" id="home-stats">
-          <div class="stat-card">
-            <div class="stat-head">
-              <span class="stat-label">Ngày công</span>
-              <span class="stat-icon stat-icon-blue"><svg width="16" height="16"><use href="#i-cal"/></svg></span>
-            </div>
-            <div class="stat-value" id="stat-days">0</div>
-            <div class="stat-sub">Trong tháng được chọn</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-head">
-              <span class="stat-label">Tổng giờ làm</span>
-              <span class="stat-icon stat-icon-cyan"><svg width="16" height="16"><use href="#i-clock"/></svg></span>
-            </div>
-            <div class="stat-value" id="stat-hours">0h</div>
-            <div class="stat-sub">Theo dữ liệu chấm công</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-head">
-              <span class="stat-label">Giờ tăng ca</span>
-              <span class="stat-icon stat-icon-amber"><svg width="16" height="16"><use href="#i-zap"/></svg></span>
-            </div>
-            <div class="stat-value" id="stat-ot">0h</div>
-            <div class="stat-sub">Theo dữ liệu chấm công</div>
-          </div>
-          <div class="stat-card stat-card-primary">
-            <div class="stat-head">
-              <span class="stat-label">Lương tạm tính</span>
-              <span class="stat-icon stat-icon-white"><svg width="16" height="16"><use href="#i-coin"/></svg></span>
-            </div>
-            <div class="stat-value" id="home-salary">0 đ</div>
-            <div class="stat-sub">Theo kết quả payroll engine</div>
-          </div>
-        </div>
-
-        <div class="dash-grid">
-          <div class="card dash-chart-card">
-            <div class="card-head">
-              <div>
-                <div class="card-title">Giờ làm trong tháng</div>
-                <div class="card-subtitle">Nhấn vào cột để xem chi tiết ngày</div>
-              </div>
-              <div class="segmented" id="home-chart-mode">
-                <button class="seg-btn active" data-mode="total" onclick="setHomeChartMode('total')">Tổng</button>
-                <button class="seg-btn" data-mode="ot" onclick="setHomeChartMode('ot')">Tăng ca</button>
-              </div>
-            </div>
-            <div class="chart-container" id="home-chart"></div>
-          </div>
-
-          <div class="card dash-cal-card">
-            <div class="card-head">
-              <div>
-                <div class="card-title">Lịch tháng</div>
-                <div class="card-subtitle">Nhấn ngày để mở chi tiết</div>
-              </div>
-            </div>
-            <div class="mini-cal" id="home-mini-cal"></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">Hoạt động gần đây</div>
-            <button class="btn btn-ghost btn-sm" onclick="switchPage('worklog')">Xem tất cả</button>
-          </div>
-          <div id="home-recent" class="recent-list"></div>
-        </div>
-      </section>
-
-      <!-- ═══════ WORKLOG (Chấm công) ═══════ -->
-      <section id="page-worklog" class="page">
-        <div class="page-head">
-          <div>
-            <h2 class="page-title">Chấm công</h2>
-            <p class="page-subtitle">Ghi nhận ca làm việc và theo dõi lịch công</p>
-          </div>
-          <div class="page-actions">
-            <div class="month-picker">
-              <select id="worklog-month-select" class="form-control" onchange="applyWorklogMonthFilter()" aria-label="Tháng"></select>
-              <input type="number" id="worklog-year-input" class="form-control" min="2000" max="2100" onchange="applyWorklogMonthFilter()" aria-label="Năm">
-            </div>
-            <button class="btn btn-secondary" onclick="goToCurrentMonth('worklog')">Hôm nay</button>
-            <button class="btn btn-primary" onclick="openWorklogModal()">
-              <svg width="16" height="16"><use href="#i-plus"/></svg>
-              Thêm chấm công
-            </button>
-          </div>
-        </div>
-
-        <div class="worklog-grid">
-          <div class="card worklog-cal-card">
-            <div class="card-head">
-              <div class="cal-view-tabs" id="worklog-view-tabs">
-                <button class="seg-btn active" data-view="month" onclick="setWorklogView('month')">Tháng</button>
-                <button class="seg-btn" data-view="week" onclick="setWorklogView('week')">Tuần</button>
-                <button class="seg-btn" data-view="list" onclick="setWorklogView('list')">Danh sách</button>
-              </div>
-              <div class="cal-nav">
-                <button class="icon-btn" onclick="calPrev()" aria-label="Tháng trước"><svg width="16" height="16"><use href="#i-chev-l"/></svg></button>
-                <span id="cal-title" class="cal-month-label">Tháng 12, 2026</span>
-                <button class="icon-btn" onclick="calNext()" aria-label="Tháng sau"><svg width="16" height="16"><use href="#i-chev-r"/></svg></button>
-              </div>
-            </div>
-            <div id="worklog-cal-view">
-              <div class="cal-grid" id="cal-grid"></div>
-              <div class="cal-legend">
-                <span class="legend-item"><span class="legend-swatch done-normal"></span>Đi làm</span>
-                <span class="legend-item"><span class="legend-swatch done-sunday"></span>CN đi làm</span>
-                <span class="legend-item"><span class="legend-swatch done-holiday"></span>Lễ đi làm</span>
-                <span class="legend-item"><span class="legend-swatch sunday"></span>Chủ nhật</span>
-                <span class="legend-item"><span class="legend-swatch has-holiday"></span>Ngày lễ</span>
-                <span class="legend-item"><span class="legend-swatch absent"></span>Nghỉ</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="card worklog-list-card">
-            <div class="card-head">
-              <div class="card-title" id="worklog-month-title">Bản ghi tháng</div>
-            </div>
-            <div id="worklog-list-container" class="log-list"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══════ CALENDAR (Lịch làm việc) ═══════ -->
-      <section id="page-calendar" class="page">
-        <div class="page-head">
-          <div>
-            <h2 class="page-title">Lịch làm việc</h2>
-            <p class="page-subtitle">Theo dõi ca làm, ngày nghỉ và ngày lễ</p>
-          </div>
-          <div class="page-actions">
-            <button class="cal-tab active" data-tab="solar" onclick="switchCalTab('solar')"><svg width="14" height="14"><use href="#i-sun"/></svg> Dương lịch</button>
-            <button class="cal-tab" data-tab="lunar" onclick="switchCalTab('lunar')"><svg width="14" height="14"><use href="#i-moon"/></svg> Âm lịch</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="cal-nav-row">
-            <button class="icon-btn" onclick="calPrev()" aria-label="Tháng trước"><svg width="16" height="16"><use href="#i-chev-l"/></svg></button>
-            <div class="cal-month" id="cal-title-2">Tháng 12, 2026</div>
-            <button class="icon-btn" onclick="calNext()" aria-label="Tháng sau"><svg width="16" height="16"><use href="#i-chev-r"/></svg></button>
-            <button class="btn btn-secondary btn-sm" onclick="calToday()">
-              <svg width="14" height="14"><use href="#i-pin"/></svg> Hôm nay
-            </button>
-          </div>
-          <div class="cal-grid" id="cal-grid-2"></div>
-          <div class="cal-legend">
-            <span class="legend-item"><span class="legend-swatch done-normal"></span>Đi làm</span>
-            <span class="legend-item"><span class="legend-swatch done-sunday"></span>CN đi làm</span>
-            <span class="legend-item"><span class="legend-swatch done-holiday"></span>Lễ đi làm</span>
-            <span class="legend-item"><span class="legend-swatch sunday"></span>Chủ nhật</span>
-            <span class="legend-item"><span class="legend-swatch has-holiday"></span>Ngày lễ</span>
-            <span class="legend-item"><span class="legend-swatch absent"></span>Nghỉ</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══════ LEAVE (Nghỉ phép) ═══════ -->
-      <section id="page-leave" class="page">
-        <div class="page-head">
-          <div>
-            <h2 class="page-title">Nghỉ phép</h2>
-            <p class="page-subtitle">Quản lý ngày nghỉ phép năm và việc riêng</p>
-          </div>
-          <div class="page-actions">
-            <button class="btn btn-primary" onclick="LeaveManager.open()">
-              <svg width="16" height="16"><use href="#i-plus"/></svg>
-              Thêm nghỉ phép
-            </button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">Danh sách ngày nghỉ</div>
-            <select id="leave-filter" class="form-control form-control-sm" onchange="renderLeaveList()" aria-label="Lọc loại nghỉ">
-              <option value="all">Tất cả</option>
-              <option value="annual">Phép năm (P)</option>
-              <option value="unpaid">Việc riêng (R)</option>
-            </select>
-          </div>
-          <div id="leave-list-container"></div>
-        </div>
-      </section>
-
-      <!-- ═══════ PAYROLL (Tiền lương) ═══════ -->
-      <section id="page-payroll" class="page">
-        <div class="page-head">
-          <div>
-            <h2 class="page-title">Tiền lương</h2>
-            <p class="page-subtitle">Phiếu lương và chi tiết thu nhập theo tháng</p>
-          </div>
-          <div class="page-actions">
-            <div class="month-picker">
-              <select id="payroll-month-select" class="form-control" onchange="PayrollUI.updateData()" aria-label="Tháng"></select>
-              <input type="number" id="payroll-year-input" class="form-control" min="2000" max="2100" onchange="PayrollUI.updateData()" aria-label="Năm">
-            </div>
-            <button class="btn btn-secondary" onclick="PayrollUI.exportPNG()">
-              <svg width="16" height="16"><use href="#i-download"/></svg>
-              Xuất phiếu lương
-            </button>
-            <button class="btn btn-secondary" onclick="window.print()">
-              <svg width="16" height="16"><use href="#i-printer"/></svg>
-              In
-            </button>
-          </div>
-        </div>
-        <div id="payroll-content"></div>
-      </section>
-
-      <!-- ═══════ STATS (Thống kê) ═══════ -->
-      <section id="page-stats" class="page">
-        <div class="page-head">
-          <div>
-            <h2 class="page-title">Thống kê</h2>
-            <p class="page-subtitle">Xem thu nhập và giờ làm</p>
-          </div>
-          <div class="page-actions">
-            <div class="month-picker">
-              <select id="stat-month-select" class="form-control" onchange="loadStats()" aria-label="Tháng"></select>
-              <input type="number" id="stat-year-input" class="form-control" min="2000" max="2100" onchange="loadStats()" aria-label="Năm">
-            </div>
-            <button class="btn btn-secondary" onclick="goToCurrentMonth('stats')">Hôm nay</button>
-          </div>
-        </div>
-
-        <div class="card" id="statistics-content">
-          <div class="skeleton-loading" id="stats-skeleton" style="display:none;">
-            <div class="skeleton" style="height:80px;border-radius:12px;margin-bottom:12px;"></div>
-            <div class="skeleton" style="height:60px;border-radius:12px;margin-bottom:12px;"></div>
-            <div class="skeleton" style="height:60px;border-radius:12px;"></div>
-          </div>
-        </div>
-
-        <div class="stats-charts-grid">
-          <div class="card">
-            <div class="card-head"><div class="card-title">Giờ làm theo ngày</div></div>
-            <div class="chart-container" id="chart-daily"></div>
-          </div>
-          <div class="card">
-            <div class="card-head"><div class="card-title">Tỉ lệ ca làm</div></div>
-            <div class="chart-container" id="chart-shifts"></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><div class="card-title">Xu hướng 6 tháng</div></div>
-          <div class="chart-container" id="chart-trend"></div>
-        </div>
-
-        <div class="export-actions">
-          <button class="btn btn-primary" onclick="exportImage()" id="image-export-btn">
-            <svg width="16" height="16"><use href="#i-image"/></svg> Xuất PNG
-          </button>
-          <button class="btn btn-secondary" onclick="printTable()">
-            <svg width="16" height="16"><use href="#i-printer"/></svg> In
-          </button>
-          <button class="btn btn-secondary" onclick="copyMarkdown()">
-            <svg width="16" height="16"><use href="#i-copy"/></svg> Copy Markdown
-          </button>
-          <button class="btn btn-secondary" onclick="shareTable()">
-            <svg width="16" height="16"><use href="#i-share"/></svg> Chia sẻ
-          </button>
-        </div>
-      </section>
-
-      <!-- ═══════ REPORTS (Báo cáo) ═══════ -->
-      <section id="page-reports" class="page">
-        <div class="page-head">
-          <div>
-            <h2 class="page-title">Báo cáo</h2>
-            <p class="page-subtitle">Tổng hợp thông tin theo khoảng thời gian</p>
-          </div>
-          <div class="page-actions">
-            <input type="date" id="report-from" class="form-control" aria-label="Từ ngày">
-            <input type="date" id="report-to" class="form-control" aria-label="Đến ngày">
-            <button class="btn btn-secondary" onclick="exportReport('pdf')">
-              <svg width="16" height="16"><use href="#i-download"/></svg>
-              Xuất PDF
-            </button>
-            <button class="btn btn-secondary" onclick="exportReport('csv')">
-              <svg width="16" height="16"><use href="#i-download"/></svg>
-              Xuất CSV
-            </button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="report-tabs">
-            <button class="seg-btn active" data-tab="summary" onclick="setReportTab('summary')">Tổng hợp</button>
-            <button class="seg-btn" data-tab="worklog" onclick="setReportTab('worklog')">Chấm công</button>
-            <button class="seg-btn" data-tab="ot" onclick="setReportTab('ot')">Tăng ca</button>
-            <button class="seg-btn" data-tab="payroll" onclick="setReportTab('payroll')">Tiền lương</button>
-            <button class="seg-btn" data-tab="leave" onclick="setReportTab('leave')">Nghỉ phép</button>
-          </div>
-          <div id="report-content" class="report-content"></div>
-        </div>
-      </section>
-
-      <!-- ═══════ PROFILE ═══════ -->
-      <section id="page-profile" class="page">
-        <div class="page-head">
-          <div>
-            <h2 class="page-title">Hồ sơ cá nhân</h2>
-            <p class="page-subtitle">Thông tin hiển thị và hồ sơ làm việc</p>
-          </div>
-        </div>
-        <div class="card" id="profile-card"></div>
-      </section>
-
-      <!-- ═══════ DATA CENTER ═══════ -->
-      <section id="page-datacenter" class="page">
-        <div class="page-head">
-          <div>
-            <h2 class="page-title">Trung tâm dữ liệu</h2>
-            <p class="page-subtitle">Sao lưu, khôi phục và kiểm tra dữ liệu cục bộ</p>
-          </div>
-        </div>
-        <div class="datacenter-grid">
-          <div class="card">
-            <div class="card-head"><div class="card-title">Sao lưu dữ liệu</div></div>
-            <p class="card-text">Tải xuống tệp JSON chứa toàn bộ dữ liệu cục bộ của bạn.</p>
-            <button class="btn btn-primary" onclick="backupData()">
-              <svg width="16" height="16"><use href="#i-download"/></svg> Sao lưu ngay
-            </button>
-            <div class="card-meta" id="last-backup-info">Chưa có bản sao lưu</div>
-          </div>
-          <div class="card">
-            <div class="card-head"><div class="card-title">Khôi phục dữ liệu</div></div>
-            <p class="card-text">Chọn tệp JSON đã sao lưu để khôi phục. Dữ liệu hiện tại sẽ được sao lưu tự động trước.</p>
-            <input type="file" id="restore-file" accept=".json" style="display:none;" onchange="handleRestoreFile(event)">
-            <button class="btn btn-secondary" onclick="document.getElementById('restore-file').click()">
-              <svg width="16" height="16"><use href="#i-upload"/></svg> Chọn tệp
-            </button>
-          </div>
-          <div class="card">
-            <div class="card-head"><div class="card-title">Kiểm tra dữ liệu</div></div>
-            <p class="card-text">Kiểm tra tính toàn vẹn của dữ liệu cục bộ.</p>
-            <button class="btn btn-secondary" onclick="verifyData()">
-              <svg width="16" height="16"><use href="#i-check-circle"/></svg> Kiểm tra
-            </button>
-            <div id="verify-result" class="card-meta"></div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div class="card-title">Lịch sử sao lưu</div></div>
-          <div id="backup-history" class="backup-history"></div>
-        </div>
-      </section>
-
-      <!-- ═══════ SETTINGS ═══════ -->
-      <section id="page-settings" class="page">
-        <div class="page-head">
-          <div>
-            <h2 class="page-title">Cài đặt</h2>
-            <p class="page-subtitle">Cấu hình lương, hệ số tăng ca, thời gian và bảo mật</p>
-          </div>
-        </div>
-        <div class="settings-grid">
-          <div class="card settings-card" onclick="openSheet('sheet-salary')" role="button" tabindex="0">
-            <div class="settings-icon"><svg width="20" height="20"><use href="#i-wallet"/></svg></div>
-            <div class="settings-info">
-              <div class="settings-title">Cấu hình lương</div>
-              <div class="settings-sub">Lương cơ bản, ngày công chuẩn, mục tiêu tháng</div>
-            </div>
-            <svg width="16" height="16" class="settings-chevron"><use href="#i-chev-r"/></svg>
-          </div>
-          <div class="card settings-card" onclick="openSheet('sheet-ot')" role="button" tabindex="0">
-            <div class="settings-icon"><svg width="20" height="20"><use href="#i-trending"/></svg></div>
-            <div class="settings-info">
-              <div class="settings-title">Hệ số tăng ca</div>
-              <div class="settings-sub">Hệ số cho ngày thường, CN, lễ</div>
-            </div>
-            <svg width="16" height="16" class="settings-chevron"><use href="#i-chev-r"/></svg>
-          </div>
-          <div class="card settings-card" onclick="openSheet('sheet-times')" role="button" tabindex="0">
-            <div class="settings-icon"><svg width="20" height="20"><use href="#i-clock"/></svg></div>
-            <div class="settings-info">
-              <div class="settings-title">Thời gian mặc định</div>
-              <div class="settings-sub">Giờ bắt đầu và kết thúc ca sáng/đêm</div>
-            </div>
-            <svg width="16" height="16" class="settings-chevron"><use href="#i-chev-r"/></svg>
-          </div>
-          <div class="card settings-card" onclick="openSheet('sheet-pin')" role="button" tabindex="0">
-            <div class="settings-icon"><svg width="20" height="20"><use href="#i-lock"/></svg></div>
-            <div class="settings-info">
-              <div class="settings-title">Khóa PIN</div>
-              <div class="settings-sub">Bảo vệ ứng dụng bằng mã PIN 4 số</div>
-            </div>
-            <svg width="16" height="16" class="settings-chevron"><use href="#i-chev-r"/></svg>
-          </div>
-          <div class="card settings-card" onclick="openSheet('sheet-profiles')" role="button" tabindex="0">
-            <div class="settings-icon"><svg width="20" height="20"><use href="#i-users"/></svg></div>
-            <div class="settings-info">
-              <div class="settings-title">Hồ sơ</div>
-              <div class="settings-sub">Quản lý nhiều hồ sơ nhân viên</div>
-            </div>
-            <svg width="16" height="16" class="settings-chevron"><use href="#i-chev-r"/></svg>
-          </div>
-          <div class="card settings-card" onclick="toggleTheme()" role="button" tabindex="0">
-            <div class="settings-icon"><svg width="20" height="20"><use href="#i-moon"/></svg></div>
-            <div class="settings-info">
-              <div class="settings-title">Giao diện Sáng / Tối</div>
-              <div class="settings-sub">Chuyển đổi chế độ hiển thị</div>
-            </div>
-            <svg width="16" height="16" class="settings-chevron"><use href="#i-chev-r"/></svg>
-          </div>
-          <div class="card settings-card" onclick="toggleLanguage()" role="button" tabindex="0">
-            <div class="settings-icon"><svg width="20" height="20"><use href="#i-globe"/></svg></div>
-            <div class="settings-info">
-              <div class="settings-title">Ngôn ngữ</div>
-              <div class="settings-sub">Tiếng Việt / English</div>
-            </div>
-            <svg width="16" height="16" class="settings-chevron"><use href="#i-chev-r"/></svg>
-          </div>
-          <div class="card settings-card" onclick="clearOldData()" role="button" tabindex="0">
-            <div class="settings-icon settings-icon-danger"><svg width="20" height="20"><use href="#i-trash"/></svg></div>
-            <div class="settings-info">
-              <div class="settings-title">Xóa dữ liệu cũ</div>
-              <div class="settings-sub">Xóa bản ghi trước ngày cụ thể</div>
-            </div>
-            <svg width="16" height="16" class="settings-chevron"><use href="#i-chev-r"/></svg>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══════ HELP ═══════ -->
-      <section id="page-help" class="page">
-        <div class="page-head">
-          <div>
-            <h2 class="page-title">Trợ giúp</h2>
-            <p class="page-subtitle">Hướng dẫn sử dụng và thông tin ứng dụng</p>
-          </div>
-        </div>
-        <div class="card" id="help-body"></div>
-      </section>
-
-    </main>
   </div>
-</div>
 
-<!-- ═══════ MOBILE BOTTOM NAV ═══════ -->
-<nav class="mobile-nav" role="navigation" aria-label="Điều hướng di động">
-  <div class="mnav-item active" data-page="home" onclick="switchPage('home')" role="button" tabindex="0">
-    <svg width="20" height="20"><use href="#i-home"/></svg><span>Tổng quan</span>
-  </div>
-  <div class="mnav-item" data-page="worklog" onclick="switchPage('worklog')" role="button" tabindex="0">
-    <svg width="20" height="20"><use href="#i-edit"/></svg><span>Chấm công</span>
-  </div>
-  <div class="mnav-item" data-page="payroll" onclick="switchPage('payroll')" role="button" tabindex="0">
-    <svg width="20" height="20"><use href="#i-wallet"/></svg><span>Tiền lương</span>
-  </div>
-  <div class="mnav-item" data-page="reports" onclick="switchPage('reports')" role="button" tabindex="0">
-    <svg width="20" height="20"><use href="#i-file"/></svg><span>Báo cáo</span>
-  </div>
-  <div class="mnav-item" onclick="openMobileMenu()" role="button" tabindex="0">
-    <svg width="20" height="20"><use href="#i-menu"/></svg><span>Thêm</span>
-  </div>
-</nav>
-
-<!-- ═══════ FAB QUICK ACTIONS ═══════ -->
-<button class="fab" id="fab" onclick="openQuickActions()" aria-label="Thao tác nhanh">
-  <svg width="22" height="22" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-</button>
-<div class="quick-menu" id="quick-menu">
-  <button class="quick-menu-item" onclick="closeQuickActions(); openWorklogModal()">
-    <svg width="16" height="16"><use href="#i-edit"/></svg><span>Thêm chấm công</span>
-  </button>
-  <button class="quick-menu-item" onclick="closeQuickActions(); LeaveManager.open()">
-    <svg width="16" height="16"><use href="#i-flag"/></svg><span>Thêm ngày nghỉ</span>
-  </button>
-  <button class="quick-menu-item" onclick="closeQuickActions(); switchPage('reports')">
-    <svg width="16" height="16"><use href="#i-file"/></svg><span>Xuất báo cáo</span>
-  </button>
-</div>
-
-<!-- ═══════ GLOBAL SEARCH MODAL ═══════ -->
-<div class="modal" id="modal-search" role="dialog" aria-modal="true">
-  <div class="modal-backdrop" onclick="closeGlobalSearch()"></div>
-  <div class="modal-box modal-box-top">
-    <div class="modal-header">
-      <div class="search-input-wrap">
-        <svg width="16" height="16"><use href="#i-search"/></svg>
-        <input type="text" id="global-search-input" class="search-input" placeholder="Tìm ngày chấm công, tháng lương, ghi chú..." oninput="runGlobalSearch()" autocomplete="off">
-      </div>
-      <button class="icon-btn" onclick="closeGlobalSearch()" aria-label="Đóng"><svg width="18" height="18"><use href="#i-x"/></svg></button>
+  <div class="quick-actions">
+    <div class="quick-action" onclick="openSheet('sheet-wallet')" role="button" tabindex="0">
+      <div class="qa-icon qa-blue"><svg width="22" height="22"><use href="#i-wallet"/></svg></div>
+      <span>Ví lương</span>
     </div>
-    <div id="global-search-results" class="search-results"></div>
-  </div>
-</div>
-
-<!-- ═══════ WORKLOG MODAL ═══════ -->
-<div class="modal" id="modal-worklog" role="dialog" aria-modal="true">
-  <div class="modal-backdrop" onclick="closeWorklogModal()"></div>
-  <div class="modal-box">
-    <div class="modal-header">
-      <div class="modal-title" id="worklog-modal-title">Thêm chấm công</div>
-      <button class="icon-btn" onclick="closeWorklogModal()" aria-label="Đóng"><svg width="18" height="18"><use href="#i-x"/></svg></button>
+    <div class="quick-action" onclick="openSheet('sheet-ot-calc')" role="button" tabindex="0">
+      <div class="qa-icon qa-gold"><svg width="22" height="22"><use href="#i-coin"/></svg></div>
+      <span>Tính OT</span>
     </div>
-    <div class="modal-body">
+    <div class="quick-action" onclick="exportImage()" role="button" tabindex="0">
+      <div class="qa-icon qa-green"><svg width="22" height="22"><use href="#i-share"/></svg></div>
+      <span>Chia sẻ</span>
+    </div>
+    <div class="quick-action" onclick="showHelp()" role="button" tabindex="0">
+      <div class="qa-icon qa-purple"><svg width="22" height="22"><use href="#i-help"/></svg></div>
+      <span>Trợ giúp</span>
+    </div>
+  </div>
+
+  <div id="reminder-banner" class="reminder-banner hidden" role="alert">
+    <div class="reminder-icon"><svg width="20" height="20"><use href="#i-bell"/></svg></div>
+    <div class="reminder-text">
+      <strong>Chưa chấm công hôm nay!</strong>
+      <span>Bạn quên chấm công à?</span>
+    </div>
+    <button class="reminder-cta" onclick="quickCheckIn()">Chấm</button>
+  </div>
+
+  <div class="carousel-wrap">
+    <div class="carousel" id="carousel" role="region" aria-label="Thông báo">
+      <div class="carousel-card" onclick="quickCheckIn()" role="button" tabindex="0">
+        <div class="carousel-icon"><svg width="20" height="20"><use href="#i-bell"/></svg></div>
+        <div class="carousel-text">
+          <div class="carousel-title" id="carousel-checkin-title">Chưa chấm công hôm nay!</div>
+          <div class="carousel-desc" id="carousel-checkin-desc">Nhấn vào đây để chấm công nhanh</div>
+        </div>
+      </div>
+      <div class="carousel-card" onclick="openSheet('sheet-ot-calc')" role="button" tabindex="0">
+        <div class="carousel-icon"><svg width="20" height="20"><use href="#i-coin"/></svg></div>
+        <div class="carousel-text">
+          <div class="carousel-title">Tính lương OT</div>
+          <div class="carousel-desc">Xem cách tính lương tăng ca</div>
+        </div>
+      </div>
+      <div class="carousel-card" onclick="openSheet('sheet-achievements')" role="button" tabindex="0">
+        <div class="carousel-icon"><svg width="20" height="20"><use href="#i-trophy"/></svg></div>
+        <div class="carousel-text">
+          <div class="carousel-title" id="carousel-goal-title">Đang tải...</div>
+          <div class="carousel-desc" id="carousel-goal-desc">Đang tải...</div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-dots" id="carousel-dots">
+      <div class="carousel-dot active"></div>
+      <div class="carousel-dot"></div>
+      <div class="carousel-dot"></div>
+    </div>
+  </div>
+
+  <div class="card achievements-card hidden" id="achievements-card">
+    <div class="card-header">
+      <span class="icon"><svg width="16" height="16"><use href="#i-trophy"/></svg></span>
+      <span>Thành tích</span>
+    </div>
+    <div class="achievements-list" id="achievements-list"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><h3>Công cụ</h3></div>
+    <div class="grid-4">
+      <div class="grid-item" onclick="openSheet('sheet-ocr')" role="button" tabindex="0">
+        <div class="grid-icon qa-blue"><svg width="22" height="22"><use href="#i-image"/></svg></div>
+        <span>Đối chiếu HR</span>
+      </div>
+      <div class="grid-item" onclick="backupData()" role="button" tabindex="0">
+        <div class="grid-icon qa-green"><svg width="22" height="22"><use href="#i-download"/></svg></div>
+        <span>Sao lưu</span>
+      </div>
+      <div class="grid-item" onclick="openSheet('sheet-achievements')" role="button" tabindex="0">
+        <div class="grid-icon qa-gold"><svg width="22" height="22"><use href="#i-trophy"/></svg></div>
+        <span>Thành tích</span>
+      </div>
+      <div class="grid-item" onclick="openSheet('sheet-profiles')" role="button" tabindex="0">
+        <div class="grid-icon qa-purple"><svg width="22" height="22"><use href="#i-users"/></svg></div>
+        <span>Hồ sơ</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card goal-card" id="goal-card">
+    <div class="card-header">
+      <span class="icon"><svg width="16" height="16"><use href="#i-target"/></svg></span>
+      <span>Mục tiêu tháng</span>
+      <button class="btn btn-sm btn-secondary btn-icon" style="margin-left:auto;" onclick="editGoal()" aria-label="Sửa mục tiêu">
+        <svg width="14" height="14"><use href="#i-edit"/></svg>
+      </button>
+    </div>
+    <div class="goal-body" id="goal-body"></div>
+  </div>
+
+  <div class="card projected-card" id="projected-card">
+    <div class="card-header">
+      <span class="icon"><svg width="16" height="16"><use href="#i-rocket"/></svg></span>
+      <span>Dự kiến cuối tháng</span>
+    </div>
+    <div class="ring-wrap">
+      <div class="ring-container">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="46" fill="none" stroke="var(--primary-light)" stroke-width="10"/>
+          <circle id="dash-progress-ring" cx="55" cy="55" r="46" fill="none"
+                  stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round"
+                  stroke-dasharray="289" stroke-dashoffset="289"
+                  style="transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1);transform:rotate(-90deg);transform-origin:center;"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#005BAA"/>
+              <stop offset="100%" stop-color="#0073CC"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-text">
+          <div class="ring-percent" id="dash-progress-percent">0%</div>
+          <div class="ring-sub">THÁNG</div>
+        </div>
+      </div>
+      <div class="ring-info">
+        <div class="ring-info-label">Dự kiến</div>
+        <div class="ring-info-value" id="dash-projected-salary">0 đ</div>
+        <div class="ring-info-sub">Còn <strong id="dash-days-remaining">0</strong> ngày làm việc</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card info-card">
+    <div class="card-header">
+      <span class="icon"><svg width="16" height="16"><use href="#i-info"/></svg></span>
+      <span>Thông tin</span>
+    </div>
+    <div class="info-grid">
+      <div class="info-item"><span class="info-label">Lương CB</span><span class="info-value" id="dash-base-salary">0 đ</span></div>
+      <div class="info-item"><span class="info-label">Ngày chuẩn</span><span class="info-value" id="dash-standard-days">0</span></div>
+      <div class="info-item full"><span class="info-label">Số ca đã làm</span><span class="info-value" id="dash-shift-count">0</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><h3>Khám phá thêm</h3><span onclick="toast('Đang phát triển','info')">Xem tất cả ›</span></div>
+    <div class="grid-4">
+      <div class="grid-item locked" onclick="toast('🔒 Sắp ra mắt','info')"><div class="grid-icon"><svg width="22" height="22"><use href="#i-shield"/></svg><div class="lock-badge"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg></div></div><span>Quỹ DP</span></div>
+      <div class="grid-item locked" onclick="toast('🔒 Sắp ra mắt','info')"><div class="grid-icon"><svg width="22" height="22"><use href="#i-trending"/></svg><div class="lock-badge"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg></div></div><span>Đầu tư</span></div>
+      <div class="grid-item locked" onclick="toast('🔒 Sắp ra mắt','info')"><div class="grid-icon"><svg width="22" height="22"><use href="#i-wallet"/></svg><div class="lock-badge"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg></div></div><span>Ví ĐT</span></div>
+      <div class="grid-item locked" onclick="toast('❓ Bí mật','info')"><div class="grid-icon"><svg width="22" height="22"><use href="#i-help"/></svg></div><span>Bí mật</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CALENDAR ══════════ -->
+<section id="page-calendar" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-header-label">Quản lý</div>
+      <div class="page-title">Lịch công</div>
+      <div class="page-subtitle">Theo dõi ngày công của bạn</div>
+    </div>
+    <button class="btn-menu" onclick="openDrawer()" aria-label="Mở menu"><svg width="18" height="18"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="cal-tabs">
+    <button class="cal-tab active" data-tab="solar" onclick="switchCalTab('solar')"><svg width="14" height="14"><use href="#i-sun"/></svg> Dương lịch</button>
+    <button class="cal-tab" data-tab="lunar" onclick="switchCalTab('lunar')"><svg width="14" height="14"><use href="#i-moon"/></svg> Âm lịch</button>
+  </div>
+  <div class="calendar-nav">
+    <button class="nav-btn" onclick="calPrev()" aria-label="Tháng trước"><svg width="16" height="16"><use href="#i-chev-l"/></svg></button>
+    <div class="cal-month" id="cal-title">Tháng 10, 2026</div>
+    <button class="nav-btn" onclick="calNext()" aria-label="Tháng sau"><svg width="16" height="16"><use href="#i-chev-r"/></svg></button>
+    <button class="nav-btn" onclick="calToday()" aria-label="Hôm nay"><svg width="16" height="16"><use href="#i-pin"/></svg></button>
+  </div>
+  <div class="cal-grid" id="cal-grid"></div>
+  <div class="cal-legend">
+    <div class="legend-item"><span class="legend-swatch done-normal"></span> Đi làm</div>
+    <div class="legend-item"><span class="legend-swatch done-sunday"></span> CN đi làm</div>
+    <div class="legend-item"><span class="legend-swatch done-holiday"></span> Lễ đi làm</div>
+    <div class="legend-item"><span class="legend-swatch sunday"></span> Chủ nhật</div>
+    <div class="legend-item"><span class="legend-swatch paid"></span> Lễ</div>
+    <div class="legend-item"><span class="legend-swatch absent"></span> Nghỉ</div>
+  </div>
+</section>
+
+<!-- ══════════ WORKLOG ══════════ -->
+<section id="page-worklog" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-header-label">Ghi nhận</div>
+      <div class="page-title">Chấm công</div>
+      <div class="page-subtitle">Thêm ca làm việc của bạn</div>
+    </div>
+    <button class="btn-menu" onclick="openDrawer()" aria-label="Mở menu"><svg width="18" height="18"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="content">
+    <div class="card">
+      <div class="card-header">
+        <span class="icon"><svg width="16" height="16"><use href="#i-edit"/></svg></span>
+        <span>Nhập chấm công</span>
+      </div>
       <div class="form-group">
         <label for="worklog-date">Ngày làm việc</label>
-        <div class="input-row">
+        <div style="display:flex;gap:8px;align-items:center;">
           <input type="date" id="worklog-date" class="form-control" onchange="autoDetectSunday()">
-          <button class="btn btn-secondary btn-sm" onclick="setToday()">Hôm nay</button>
+          <button class="btn btn-sm btn-primary" onclick="setToday()" style="min-height:48px;">Hôm nay</button>
         </div>
       </div>
       <div class="row-2">
@@ -785,33 +386,171 @@
       <div class="preview-box">
         <div class="preview-row"><span class="preview-label">Giờ thường</span><span class="preview-val" id="preview-regular">0h</span></div>
         <div class="preview-row"><span class="preview-label">Tăng ca</span><span class="preview-val" id="preview-ot">0h</span></div>
-        <div class="preview-row"><span class="preview-label">Tiền công</span><span class="preview-val preview-val-lg" id="preview-pay">0 đ</span></div>
+        <div class="preview-row"><span class="preview-label">Tiền công</span><span class="preview-val" id="preview-pay" style="font-size:16px;">0 đ</span></div>
       </div>
+      <button class="btn btn-primary w-full" onclick="addWorkLog()">
+        <svg width="16" height="16"><use href="#i-save"/></svg> Lưu chấm công
+      </button>
       <p id="draft-hint" class="text-muted" style="font-size:11px;text-align:center;margin-top:8px;display:none;">Bản nháp đã được lưu tự động</p>
     </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="closeWorklogModal()">Hủy</button>
-      <button class="btn btn-primary" onclick="addWorkLog()">
-        <svg width="16" height="16"><use href="#i-save"/></svg> Lưu chấm công
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon"><svg width="16" height="16"><use href="#i-file"/></svg></span>
+        <span id="worklog-month-title">Bản ghi tháng</span>
+      </div>
+      <div class="month-selector">
+        <select id="worklog-month-select" class="form-control" onchange="applyWorklogMonthFilter()" aria-label="Tháng"></select>
+        <input type="number" id="worklog-year-input" class="form-control" min="2000" max="2100" onchange="applyWorklogMonthFilter()" aria-label="Năm">
+        <button class="nav-btn" onclick="goToCurrentMonth('worklog')" aria-label="Tháng hiện tại"><svg width="14" height="14"><use href="#i-refresh"/></svg></button>
+      </div>
+      <div id="worklog-list-container" style="margin-top:16px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ STATS ══════════ -->
+<section id="page-stats" class="page">
+  <div class="page-header">
+    <div>
+      <div class="page-header-label">Tổng kết</div>
+      <div class="page-title">Thống kê</div>
+      <div class="page-subtitle">Xem thu nhập và giờ làm</div>
+    </div>
+    <button class="btn-menu" onclick="openDrawer()" aria-label="Mở menu"><svg width="18" height="18"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="content">
+    <div class="card">
+      <div class="month-selector">
+        <select id="stat-month-select" class="form-control" onchange="loadStats()" aria-label="Tháng"></select>
+        <input type="number" id="stat-year-input" class="form-control" min="2000" max="2100" onchange="loadStats()" aria-label="Năm">
+        <button class="nav-btn" onclick="goToCurrentMonth('stats')" aria-label="Tháng hiện tại"><svg width="14" height="14"><use href="#i-refresh"/></svg></button>
+      </div>
+    </div>
+
+    <div class="card" id="statistics-content">
+      <div class="skeleton-loading" id="stats-skeleton" style="display:none;">
+        <div class="skeleton" style="height:80px;border-radius:12px;margin-bottom:12px;"></div>
+        <div class="skeleton" style="height:60px;border-radius:12px;margin-bottom:12px;"></div>
+        <div class="skeleton" style="height:60px;border-radius:12px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon"><svg width="16" height="16"><use href="#i-chart"/></svg></span>
+        <span>Giờ làm theo ngày</span>
+      </div>
+      <div class="chart-container" id="chart-daily"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon"><svg width="16" height="16"><use href="#i-pie"/></svg></span>
+        <span>Tỉ lệ ca làm</span>
+      </div>
+      <div class="chart-container" id="chart-shifts"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="icon"><svg width="16" height="16"><use href="#i-trending"/></svg></span>
+        <span>Xu hướng 6 tháng</span>
+      </div>
+      <div class="chart-container" id="chart-trend"></div>
+    </div>
+
+    <div class="export-actions">
+      <button class="btn btn-primary" onclick="exportImage()" id="image-export-btn" style="flex:1;">
+        <svg width="18" height="18"><use href="#i-image"/></svg> Xuất PNG
+      </button>
+      <button class="btn btn-secondary" onclick="printTable()" style="flex:1;">
+        <svg width="18" height="18"><use href="#i-printer"/></svg> In
+      </button>
+    </div>
+    <div class="export-actions">
+      <button class="btn btn-secondary" onclick="copyMarkdown()" style="flex:1;">
+        <svg width="18" height="18"><use href="#i-copy"/></svg> Copy Markdown
+      </button>
+      <button class="btn btn-secondary" onclick="shareTable()" style="flex:1;">
+        <svg width="18" height="18"><use href="#i-share"/></svg> Chia sẻ
       </button>
     </div>
   </div>
-</div>
+</section>
 
-<!-- ═══════ DRAWER CHI TIẾT NGÀY (desktop) / BOTTOM SHEET (mobile) ═══════ -->
-<div class="bottom-sheet" id="cal-detail" role="dialog" aria-modal="true">
-  <div class="bottom-sheet-backdrop" onclick="closeCalDetail()"></div>
-  <div class="bottom-sheet-panel">
-    <div class="bottom-sheet-handle"></div>
-    <div class="bottom-sheet-header">
-      <div class="bottom-sheet-title" id="cal-detail-title">Chi tiết ngày</div>
-      <button class="bottom-sheet-close" onclick="closeCalDetail()" aria-label="Đóng"><svg width="18" height="18"><use href="#i-x"/></svg></button>
+
+<nav class="bottom-nav" role="navigation" aria-label="Chính">
+  <div class="nav-item active" data-page="home" onclick="switchPage('home')" role="button" tabindex="0" aria-label="Home">
+    <svg viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span>
+  </div>
+  <div class="nav-item" data-page="calendar" onclick="switchPage('calendar')" role="button" tabindex="0" aria-label="Lịch">
+    <svg viewBox="0 0 24 24"><use href="#i-cal"/></svg><span>Lịch</span>
+  </div>
+  <div class="nav-item" data-page="worklog" onclick="switchPage('worklog')" role="button" tabindex="0" aria-label="Chấm công">
+    <svg viewBox="0 0 24 24"><use href="#i-edit"/></svg><span>Chấm</span>
+  </div>
+  <div class="nav-item" data-page="stats" onclick="switchPage('stats')" role="button" tabindex="0" aria-label="Thống kê">
+    <svg viewBox="0 0 24 24"><use href="#i-chart"/></svg><span>Thống kê</span>
+  </div>
+</nav>
+
+<!-- ══════════ DRAWER ══════════ -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <div class="drawer-panel">
+    <div class="drawer-header">
+      <div class="drawer-user-info" onclick="editProfileName()">
+        <div class="avatar" id="drawer-avatar" style="width:42px;height:42px;font-size:16px;background:linear-gradient(135deg,#005BAA,#003B71);color:#FFF;">N</div>
+        <div class="drawer-user-text">
+          <div class="drawer-name" id="drawer-name">Người dùng</div>
+          <div class="drawer-sub">Nhấn để đổi tên</div>
+        </div>
+      </div>
+      <button class="drawer-close" onclick="closeDrawer()" aria-label="Đóng"><svg width="14" height="14"><use href="#i-x"/></svg></button>
     </div>
-    <div id="cal-detail-body"></div>
+
+    <div class="drawer-menu">
+      <div class="drawer-item" onclick="openSheet('sheet-salary')"><svg width="18" height="18"><use href="#i-wallet"/></svg><span>Cấu hình lương</span></div>
+      <div class="drawer-item" onclick="openSheet('sheet-ot')"><svg width="18" height="18"><use href="#i-trending"/></svg><span>Hệ số tăng ca</span></div>
+      <div class="drawer-item" onclick="openSheet('sheet-times')"><svg width="18" height="18"><use href="#i-clock"/></svg><span>Thời gian mặc định</span></div>
+      <div class="drawer-item" onclick="openSheet('sheet-profiles')"><svg width="18" height="18"><use href="#i-users"/></svg><span>Hồ sơ</span></div>
+      <div class="drawer-item" onclick="openSheet('sheet-pin')"><svg width="18" height="18"><use href="#i-lock"/></svg><span>Khóa PIN</span></div>
+      <div class="drawer-item" onclick="openSheet('sheet-ocr')"><svg width="18" height="18"><use href="#i-image"/></svg><span>Đối chiếu công HR</span></div>
+    </div>
+    <div class="drawer-menu" style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
+      <div class="drawer-item" onclick="toggleTheme()">
+        <svg width="18" height="18"><use href="#i-moon"/></svg>
+        <span style="flex:1;">Sáng / Tối</span>
+        <div class="toggle-switch" id="themeSwitch" role="switch"></div>
+      </div>
+      <div class="drawer-item" onclick="toggleLanguage()">
+        <svg width="18" height="18"><use href="#i-globe"/></svg>
+        <span style="flex:1;">Ngôn ngữ</span>
+        <strong id="lang-label" style="font-size:12px;background:var(--surface-2);padding:4px 10px;border-radius:8px;border:1px solid var(--border);">VI</strong>
+      </div>
+      <div class="drawer-item" onclick="toggleHaptic()">
+        <svg width="18" height="18"><use href="#i-zap"/></svg>
+        <span style="flex:1;">Rung</span>
+        <div class="toggle-switch" id="hapticSwitch" role="switch"></div>
+      </div>
+      <div class="drawer-item" onclick="toggleSound()">
+        <svg width="18" height="18"><use href="#i-bell"/></svg>
+        <span style="flex:1;">Âm thanh</span>
+        <div class="toggle-switch" id="soundSwitch" role="switch"></div>
+      </div>
+    </div>
+    <div class="drawer-menu" style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
+      <div class="drawer-item" onclick="backupData()"><svg width="18" height="18"><use href="#i-download"/></svg><span>Sao lưu</span></div>
+      <div class="drawer-item" onclick="document.getElementById('restore-file').click()"><svg width="18" height="18"><use href="#i-upload"/></svg><span>Khôi phục</span></div>
+      <input type="file" id="restore-file" accept=".json" style="display:none;" onchange="handleRestoreFile(event)">
+      <div class="drawer-item" onclick="clearOldData()"><svg width="18" height="18"><use href="#i-trash"/></svg><span style="color:#EF4444;">Xóa dữ liệu cũ</span></div>
+    </div>
+    <div class="drawer-footer">TimeTracker v4.0.1 · PWA</div>
   </div>
 </div>
 
-<!-- ═══════ SHEETS (dùng lại drawer cho cấu hình) ═══════ -->
+<!-- ══════════ SHEETS ══════════ -->
 <div class="drawer" id="sheet-salary" role="dialog" aria-modal="true">
   <div class="drawer-backdrop" onclick="closeSheet('sheet-salary')"></div>
   <div class="drawer-panel">
@@ -874,11 +613,35 @@
   </div>
 </div>
 
+<div class="drawer" id="sheet-ocr" role="dialog" aria-modal="true">
+  <div class="drawer-backdrop" onclick="closeSheet('sheet-ocr')"></div>
+  <div class="drawer-panel">
+    <div class="drawer-header"><div class="drawer-name">Đối chiếu công HR</div><button class="drawer-close" onclick="closeSheet('sheet-ocr')" aria-label="Đóng"><svg width="14" height="14"><use href="#i-x"/></svg></button></div>
+    <p class="text-muted" style="font-size:13px;margin-bottom:12px;">Tải ảnh bảng chấm công HR để tự động so sánh.</p>
+    <input type="file" id="hr-image-input" accept="image/*" style="display:none;">
+    <button class="btn btn-primary w-full" onclick="document.getElementById('hr-image-input').click()"><svg width="16" height="16"><use href="#i-image"/></svg> Chọn ảnh bảng công</button>
+    <div id="ocr-progress" style="display:none;margin-top:12px;"><div class="progress-bar"><div class="progress-fill" id="ocr-progress-fill" style="width:0%"></div></div><p id="ocr-progress-text" style="font-size:12px;text-align:center;margin-top:6px;color:var(--text-3);font-weight:600;">Đang xử lý...</p></div>
+    <div id="ocr-result" style="display:none;margin-top:12px;"></div>
+    <div id="ocr-actions" style="display:none;margin-top:8px;gap:8px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="OCRCompare.exportImage()"><svg width="16" height="16"><use href="#i-image"/></svg> Xuất ảnh</button>
+      <button class="btn" style="flex:1;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);" onclick="OCRCompare.clear()">Xóa</button>
+    </div>
+  </div>
+</div>
+
 <div class="drawer" id="sheet-wallet" role="dialog" aria-modal="true">
   <div class="drawer-backdrop" onclick="closeSheet('sheet-wallet')"></div>
   <div class="drawer-panel">
     <div class="drawer-header"><div class="drawer-name">Ví lương tháng này</div><button class="drawer-close" onclick="closeSheet('sheet-wallet')" aria-label="Đóng"><svg width="14" height="14"><use href="#i-x"/></svg></button></div>
     <div id="wallet-body"></div>
+  </div>
+</div>
+
+<div class="drawer" id="sheet-chart" role="dialog" aria-modal="true">
+  <div class="drawer-backdrop" onclick="closeSheet('sheet-chart')"></div>
+  <div class="drawer-panel">
+    <div class="drawer-header"><div class="drawer-name">Biểu đồ giờ làm</div><button class="drawer-close" onclick="closeSheet('sheet-chart')" aria-label="Đóng"><svg width="14" height="14"><use href="#i-x"/></svg></button></div>
+    <div id="chart-body"></div>
   </div>
 </div>
 
@@ -898,6 +661,14 @@
   </div>
 </div>
 
+<div class="drawer" id="sheet-help" role="dialog" aria-modal="true">
+  <div class="drawer-backdrop" onclick="closeSheet('sheet-help')"></div>
+  <div class="drawer-panel">
+    <div class="drawer-header"><div class="drawer-name">Trợ giúp</div><button class="drawer-close" onclick="closeSheet('sheet-help')" aria-label="Đóng"><svg width="14" height="14"><use href="#i-x"/></svg></button></div>
+    <div id="help-body"></div>
+  </div>
+</div>
+
 <div class="drawer" id="sheet-edit-name" role="dialog" aria-modal="true">
   <div class="drawer-backdrop" onclick="handleNameEditorClose()" id="edit-name-backdrop"></div>
   <div class="drawer-panel">
@@ -905,11 +676,13 @@
       <div class="drawer-name" id="edit-name-title">Đổi tên hiển thị</div>
       <button class="drawer-close" onclick="handleNameEditorClose()" id="edit-name-close" aria-label="Đóng"><svg width="14" height="14"><use href="#i-x"/></svg></button>
     </div>
+
     <div style="text-align:center;margin-bottom:22px;" id="edit-name-hero">
-      <div id="edit-name-avatar" style="width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#142B49,#2675D8);display:inline-flex;align-items:center;justify-content:center;color:#20B8C8;font-size:30px;font-weight:800;margin-bottom:14px;box-shadow:0 8px 24px rgba(20,43,73,.28);">?</div>
+      <div id="edit-name-avatar" style="width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#005BAA,#003B71);display:inline-flex;align-items:center;justify-content:center;color:#FFC933;font-size:30px;font-weight:800;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,91,170,.28);">?</div>
       <div style="font-size:17px;font-weight:800;color:var(--text-1);" id="edit-name-hero-title">Chào mừng bạn!</div>
       <div style="font-size:12px;color:var(--text-3);margin-top:6px;font-weight:600;line-height:1.5;max-width:280px;margin-left:auto;margin-right:auto;" id="edit-name-hero-sub">Đặt tên hiển thị để bắt đầu sử dụng ứng dụng</div>
     </div>
+
     <div class="form-group">
       <label for="edit-name-input">Tên hiển thị của bạn</label>
       <input type="text" id="edit-name-input" class="form-control" maxlength="40" placeholder="VD: Lê Văn Phúc" autocomplete="name" oninput="onNameInput()">
@@ -921,40 +694,37 @@
   </div>
 </div>
 
-<!-- ═══════ CONFIRM MODAL (thay confirm()) ═══════ -->
-<div class="modal" id="modal-confirm" role="alertdialog" aria-modal="true">
-  <div class="modal-backdrop" onclick="closeConfirm(false)"></div>
-  <div class="modal-box modal-box-sm">
-    <div class="modal-header">
-      <div class="modal-title" id="confirm-title">Xác nhận</div>
+
+<div class="bottom-sheet" id="cal-detail" role="dialog" aria-modal="true">
+  <div class="bottom-sheet-backdrop" onclick="closeCalDetail()"></div>
+  <div class="bottom-sheet-panel">
+    <div class="bottom-sheet-handle"></div>
+    <div class="bottom-sheet-header">
+      <div class="bottom-sheet-title" id="cal-detail-title">Chi tiết ngày</div>
+      <button class="bottom-sheet-close" onclick="closeCalDetail()" aria-label="Đóng"><svg width="18" height="18"><use href="#i-x"/></svg></button>
     </div>
-    <div class="modal-body">
-      <p id="confirm-message" class="confirm-message">Bạn có chắc chắn?</p>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" id="confirm-cancel" onclick="closeConfirm(false)">Hủy</button>
-      <button class="btn btn-danger" id="confirm-ok" onclick="closeConfirm(true)">Xác nhận</button>
-    </div>
+    <div id="cal-detail-body"></div>
   </div>
 </div>
 
-<!-- ═══════ SCRIPT LOAD ORDER ═══════ -->
 <script src="lunar-engine.js"></script>
 <script src="holiday-data.js"></script>
 <script src="holiday-resolver.js"></script>
-<script src="payroll-config.js"></script>
-<script src="payroll-engine.js"></script>
 <script src="effects.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="image-export.js"></script>
+<!-- ... các script cũ ... -->
 <script src="app.js"></script>
+<!-- Thứ tự nhúng file bắt buộc -->
+<script src="payroll-config.js"></script>
+<script src="payroll-engine.js"></script>
 <script src="payroll-override.js"></script>
 <script src="leave-manager.js"></script>
-<script src="payroll-recalc.js"></script>
 <script src="payroll-ui.js"></script>
-<script src="tutorial.js"></script>
 <script src="whats-new.js"></script>
-<script src="motion.js"></script>
-
+<script src="payroll-recalc.js"></script>
+<script src="theme-20-11.js"></script>
+</body>
+</html>
 </body>
 </html>
